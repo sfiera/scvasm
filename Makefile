@@ -1,19 +1,28 @@
 ASM ?= customasm
 ASM_FLAGS ?= --color=off --legacy=off
 
-BIN = scv/scvboot.bin
+BIN = out/scvboot.bin
 OUT = $(BIN)
 
 .PHONY: compare
 compare: $(OUT)
 	shasum -c roms.sha1
 
-$(BIN): scv/%.bin: %.asm scv.asm pd7801.asm
-	@ mkdir -p scv
+$(BIN): out/%.bin: %.asm scv.asm pd7801.asm
+	@ mkdir -p out
 	$(ASM) $(ASM_FLAGS) $< \
 	    -f binary -o $@ -- \
-	    -f symbols -o scv/$*.sym
+	    -f symbols -o out/$*.sym
+
+%.1bpp: %.png
+	rgbgfx -Zd1 -o $@ $<
+
+out/%.img.bin out/%.h: %.grit %.png
+	@mkdir -p $(dir $@)
+	grit $*.png -ff $*.grit -ftb -fh! -o out/$*
 
 .PHONY: clean
 clean:
-	rm -rf scv/
+	rm -rf out/
+
+out/scvboot.bin: out/balloon.img.bin
