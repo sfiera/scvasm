@@ -125,9 +125,9 @@ x7f0: db $fe, $fe, $00, $02
 x7f4:
     #d tiles($incbin("out/balloon.img.bin"))
 x814:
-    db $56, $49, $44, $45, $4f, $20, $47, $41, $4d, $45  ; VIDEO GAME
+    #d "VIDEO GAME"
 x81e:
-    db $54, $45, $53, $54, $20, $44, $49, $53, $50, $4c, $41, $59  ; TEST DISPLAY
+    #d "TEST DISPLAY"
 
 x82a:
     db $0f, $3c, $69, $0f, $3c, $0e  ; .<i.<.
