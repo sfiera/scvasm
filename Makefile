@@ -1,9 +1,9 @@
 ASM ?= customasm
 ASM_FLAGS ?= --color=off --legacy=off
 
-BIN = out/scvboot.bin
-OUT = $(BIN) \
-	  out/epochtv.img.bin
+BIN = out/scvboot.bin \
+	  out/epochtv.bin
+OUT = $(BIN)
 
 .PHONY: compare
 compare: $(OUT)
@@ -28,3 +28,4 @@ clean:
 
 out/scvboot.bin: out/balloon.img.bin
 out/scvboot.bin: out/font.img.bin
+out/epochtv.bin: out/epochtv.img.bin
