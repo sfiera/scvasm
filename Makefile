@@ -26,3 +26,4 @@ clean:
 	rm -rf out/
 
 out/scvboot.bin: out/balloon.img.bin
+out/scvboot.bin: out/font.img.bin
