@@ -14,4 +14,4 @@
 #fn reverse_bytes(out, data) => out @ reduce(data, 1, "", reverse_bits)
 
 reset:
-    #d reduce($incbin("out/epochtv.img.bin"), 8, "", reverse_bytes)
+    #d reduce($incbin("out/font-tv1.img.bin"), 8, "", reverse_bytes)

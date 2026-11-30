@@ -27,5 +27,5 @@ clean:
 	rm -rf out/
 
 out/scvboot.bin: out/balloon.img.bin
-out/scvboot.bin: out/font.img.bin
-out/epochtv.bin: out/epochtv.img.bin
+out/scvboot.bin: out/font-bios.img.bin
+out/epochtv.bin: out/font-tv1.img.bin
