@@ -270,21 +270,21 @@
     eqi    {port: pd7801_sr2}, {value: i8} => $64F @ %10 @ port @ value  ; skip: zero
 
     ; Working Register
-    xraw    [{reg: pd7801_wa}] => $749 @ %0 @ reg
-    addncw  [{reg: pd7801_wa}] => $74A @ %0 @ reg  ; skip: no carry
-    subnbw  [{reg: pd7801_wa}] => $74B @ %0 @ reg  ; skip: no borrow
-    addw    [{reg: pd7801_wa}] => $74C @ %0 @ reg
-    adcw    [{reg: pd7801_wa}] => $74D @ %0 @ reg
-    subw    [{reg: pd7801_wa}] => $74E @ %0 @ reg
-    sbbw    [{reg: pd7801_wa}] => $74F @ %0 @ reg
-    anaw    [{reg: pd7801_wa}] => $748 @ %1 @ reg
-    oraw    [{reg: pd7801_wa}] => $749 @ %1 @ reg
-    gtaw    [{reg: pd7801_wa}] => $74A @ %1 @ reg  ; skip: no borrow
-    ltaw    [{reg: pd7801_wa}] => $74B @ %1 @ reg  ; skip: borrow
-    onaw    [{reg: pd7801_wa}] => $74C @ %1 @ reg  ; skip: no zero
-    offaw   [{reg: pd7801_wa}] => $74D @ %1 @ reg  ; skip: zero
-    neaw    [{reg: pd7801_wa}] => $74E @ %1 @ reg  ; skip: no zero
-    eqaw    [{reg: pd7801_wa}] => $74F @ %1 @ reg  ; skip: zero
+    xraw    [{reg: pd7801_wa}] => $7490 @ reg
+    addncw  [{reg: pd7801_wa}] => $74A0 @ reg  ; skip: no carry
+    subnbw  [{reg: pd7801_wa}] => $74B0 @ reg  ; skip: no borrow
+    addw    [{reg: pd7801_wa}] => $74C0 @ reg
+    adcw    [{reg: pd7801_wa}] => $74D0 @ reg
+    subw    [{reg: pd7801_wa}] => $74E0 @ reg
+    sbbw    [{reg: pd7801_wa}] => $74F0 @ reg
+    anaw    [{reg: pd7801_wa}] => $7488 @ reg
+    oraw    [{reg: pd7801_wa}] => $7498 @ reg
+    gtaw    [{reg: pd7801_wa}] => $74A8 @ reg  ; skip: no borrow
+    ltaw    [{reg: pd7801_wa}] => $74B8 @ reg  ; skip: borrow
+    onaw    [{reg: pd7801_wa}] => $74C8 @ reg  ; skip: no zero
+    offaw   [{reg: pd7801_wa}] => $74D8 @ reg  ; skip: zero
+    neaw    [{reg: pd7801_wa}] => $74E8 @ reg  ; skip: no zero
+    eqaw    [{reg: pd7801_wa}] => $74F8 @ reg  ; skip: zero
     aniw    [{addr: pd7801_wa}], {value: i8} => $05 @ addr @ value
     oriw    [{addr: pd7801_wa}], {value: i8} => $15 @ addr @ value
     gtiw    [{addr: pd7801_wa}], {value: i8} => $25 @ addr @ value  ; skip: no borrow

@@ -154,7 +154,7 @@ calt00ca:
     shal
 x0d0:
     table
-    db $73
+    jb
     dw xeb6
     dw xebe
     dw xf94
@@ -378,37 +378,274 @@ x82a:
     ret
 
 x83a:
-    db $48, $0e, $48, $1e, $68, $ff  ; <dF..<BS..H.H.h.
-x840: db $28, $da, $07, $07, $48, $34, $21, $73, $58, $08, $6e, $08, $7c, $08, $8d, $08  ; (...H4!sX.n.|...
-x850: db $9b, $08, $aa, $08, $bb, $08, $bb, $08, $69, $f9, $4d, $c6, $69, $00, $4d, $c7  ; ........i.M.i.M.
-x860: db $19, $69, $7d, $4d, $c0, $20, $da, $48, $1f, $48, $0f, $48, $20, $62, $4c, $c1  ; .i}M. .H.H.H bL.
-x870: db $38, $d6, $15, $d6, $3f, $17, $c0, $38, $d5, $69, $bf, $e7, $4c, $c1, $48, $35  ; 8...?..8.i..L.H5
-x880: db $48, $35, $17, $cf, $74, $88, $d6, $38, $d6, $69, $df, $4f, $d6, $4c, $c1, $84  ; H5..t..8.i.O.L..
-x890: db $17, $f3, $74, $88, $d6, $38, $d3, $69, $ee, $4f, $c8, $4c, $c1, $38, $d6, $15  ; ..t..8.i.O.L.8..
-x8a0: db $d6, $3f, $17, $c0, $38, $d4, $69, $f7, $4f, $b9, $4c, $c1, $48, $35, $48, $35  ; .?..8.i.O.L.H5H5
-x8b0: db $17, $cf, $74, $88, $d6, $38, $d6, $69, $fb, $4f, $a8, $64, $9b, $02, $4c, $c1  ; ..t..8.i.O.d..L.
-x8c0: db $84, $17, $f3, $74, $88, $d6, $38, $d2, $69, $ff, $4d, $c0, $05, $da, $f8, $5c  ; ...t..8.i.M....\
-x8d0: db $da, $4e, $2b, $28, $d2, $74, $88, $d3, $17, $03, $77, $ff, $c7, $71, $d7, $ff  ; .N+(.t....w..q..
-x8e0: db $15, $da, $08, $da, $5b, $da, $d7, $6a, $0b, $28, $d3, $6b, $05, $48, $34, $48  ; ....[..j.(.k.H4H
-x8f0: db $0a, $c6, $52, $53, $f8, $28, $d2, $f3, $0a, $38, $d7, $05, $da, $f7, $5d, $da  ; ..RS.(...8....].
-x900: db $4f, $65, $28, $d5, $1b, $28, $d4, $79, $22, $38, $d8, $28, $d5, $1b, $28, $d4  ; Oe(..(.y"8.(..(.
-x910: db $48, $37, $48, $37, $48, $37, $48, $35, $48, $35, $48, $35, $79, $22, $38, $d9  ; H7H7H7H5H5H5y"8.
-x920: db $4f, $45, $17, $f8, $48, $37, $48, $30, $48, $37, $48, $30, $64, $4b, $01, $07  ; OE..H7H0H7H0dK..
-x930: db $df, $38, $d6, $15, $d6, $0f, $07, $0f, $21, $d0, $f0, $f0, $f0, $f7, $f0, $f0  ; .8......!.......
-x940: db $f1, $f8, $f0, $f5, $f0, $f6, $f3, $f4, $f2, $f0, $0b, $74, $88, $d6, $16, $f0  ; ...........t....
-x950: db $08
+    push va
+    push bc
+    mvi v, $ff
+    ldaw [$ffda]
+    ani a, $07
+    shal
+    table
+    jb
+    dw x858
+    dw x86e
+    dw x87c
+    dw x88d
+    dw x89b
+    dw x8aa
+    dw x8bb
+    dw x8bb
 
-x951: db $48, $0e, $68, $ff, $64, $93, $20, $64, $db, $20, $4e, $2c, $64, $da, $01  ; .H.h.d. d. N,d..
-x960: db $4e, $22, $48, $24, $64, $8a, $f7, $48, $3e, $34, $00, $36, $64, $9a, $08, $48  ; N"H$d..H>4.6d..H
-x970: db $03, $fd, $48, $02, $00, $7f, $b0, $64, $da, $01, $fc, $7f, $b0, $48, $3f, $15  ; ..H....d.....H?.
-x980: db $da, $80, $4f, $d1, $48, $0f, $48, $20, $62, $69, $bd, $4d, $c6, $69, $06, $4d  ; ..O.H.H bi.M.i.M
-x990: db $c7, $48, $01, $00, $19, $64, $8b, $fd, $20, $db, $00, $28, $dc, $41, $00, $38  ; .H...d.. ..(.A.8
-x9a0: db $dc, $47, $04, $e0, $57, $02, $db, $47, $01, $4f, $d9, $64, $da, $04, $d2, $57  ; .G..W..G.O.d...W
-x9b0: db $f0, $4f, $d1, $45, $dd, $f0, $ca, $75, $dd, $35, $4f, $c8, $55, $de, $01, $4f  ; .O.E...u.5O.U..O
-x9c0: db $c3, $41, $46, $04, $61, $38, $dc, $48, $0a, $4f, $b9, $28, $dd, $46, $01, $61  ; .AF.a8.H.O.(.F.a
-x9d0: db $38, $dd, $27, $59, $4f, $ae, $71, $dd, $00, $28, $de, $46, $01, $61, $38, $de  ; 8.'YO.q..(.F.a8.
-x9e0: db $27, $59, $4f, $a0, $71, $de, $00, $28, $df, $46, $01, $61, $37, $24, $69, $00  ; 'YO.q..(.F.a7$i.
-x9f0: db $38, $df, $4f, $90
+x858:
+    mvi a, $f9
+    mov tm0, a
+    mvi a, $00
+    mov tm1, a
+    stm
+    mvi a, $7d
+
+x863:
+    mov pa, a
+    inrw [$ffda]
+
+x867:
+    pop bc
+    pop va
+    ei
+    reti
+
+x86e:
+    mov a, pb
+    staw [$ffd6]
+    oriw [$ffd6], $3f
+    ori a, $c0
+    staw [$ffd5]
+    mvi a, $bf
+    jr x863
+
+x87c:
+    mov a, pb
+    shar
+    shar
+    ori a, $cf
+    anaw [$ffd6]
+    staw [$ffd6]
+    mvi a, $df
+    jre x863
+
+x88d:
+    mov a, pb
+    calt $0088
+    ori a, $f3
+    anaw [$ffd6]
+    staw [$ffd3]
+    mvi a, $ee
+    jre x863
+
+x89b:
+    mov a, pb
+    staw [$ffd6]
+    oriw [$ffd6], $3f
+    ori a, $c0
+    staw [$ffd4]
+    mvi a, $f7
+    jre x863
+
+x8aa:
+    mov a, pb
+    shar
+    shar
+    ori a, $cf
+    anaw [$ffd6]
+    staw [$ffd6]
+    mvi a, $fb
+    jre x863
+
+x8bb:
+    ori mk, $02
+    mov a, pb
+    calt $0088
+    ori a, $f3
+    anaw [$ffd6]
+    staw [$ffd2]
+    mvi a, $ff
+    mov pa, a
+    aniw [$ffda], $f8
+    bit 4, [$ffda]
+    jre x8fe
+    ldaw [$ffd2]
+    anaw [$ffd3]
+    ori a, $03
+    eqi a, $ff
+    jr x8e4
+    mviw [$ffd7], $ff
+    oriw [$ffda], $08
+    jr x8fe
+x8e4:
+    bit 3, [$ffda]
+    jr x8fe
+    mvi b, $0b
+    ldaw [$ffd3]
+x8eb:
+    mvi c, $05
+x8ed:
+    shal
+    skc
+    jr x8f8
+    dcr b
+    dcr c
+    jr x8ed
+    ldaw [$ffd2]
+    jr x8eb
+x8f8:
+    mov a, b
+    staw [$ffd7]
+    aniw [$ffda], $f7
+x8fe:
+    bit 5, [$ffda]
+    jre x867
+    ldaw [$ffd5]
+    mov c, a
+    ldaw [$ffd4]
+    calf x922
+    staw [$ffd8]
+    ldaw [$ffd5]
+    mov c, a
+    ldaw [$ffd4]
+    shcr
+    shcr
+    shcr
+    shar
+    shar
+    shar
+    calf x922
+    staw [$ffd9]
+    jre x867
+x922:
+    ori a, $f8
+    shcr
+    ral
+    shcr
+    ral
+    oni c, $01
+    ani a, $df
+    staw [$ffd6]
+    oriw [$ffd6], $0f
+    ani a, $0f
+    table
+    jr x94a
+    db $f0
+    db $f0
+    db $f0
+    db $f7
+    db $f0
+    db $f0
+    db $f1
+    db $f8
+    db $f0
+    db $f5
+    db $f0
+    db $f6
+    db $f3
+    db $f4
+    db $f2
+    db $f0
+x94a:
+    mov a, c
+    anaw [$ffd6]
+    xri a, $f0
+    ret
+
+x951:
+    push va
+    mvi v, $ff
+x955:
+    xri mk, $20
+    offi mk, $20
+    jre x989
+    offi pc, $01
+    jre x984
+    di
+    ani pc, $f7
+    push hl
+    lxi hl, $3600
+    ori pc, $08
+x96f:
+    skit f2
+    jr x96f
+    skit f1
+    nop
+    calf $0fb0
+x977:
+    offi pc, $01
+    jr x977
+    calf $0fb0
+    pop hl
+    oriw [$ffda], $80
+    jre x955
+x984:
+    pop va
+    ei
+    reti
+x989:
+    mvi a, $bd
+    mov tm0, a
+    mvi a, $06
+    mov tm1, a
+    skit ft
+    nop
+    stm
+    ani mk, $fd
+    inrw [$ffdb]
+    nop
+    ldaw [$ffdc]
+    inr a
+    nop
+    staw [$ffdc]
+    oni a, $04
+    jr x984
+    offi a, $02
+    jr x9c2
+    oni a, $01
+    jre x984
+    offi pc, $04
+    jr x9c1
+    offi a, $f0
+    jre x984
+    oniw [$ffdd], $f0
+    jr x9c1
+    eqiw [$ffdd], $35
+    jre x984
+    offiw [$ffde], $01
+    jre x984
+x9c1:
+    inr a
+x9c2:
+    adi a, $04
+    daa
+    staw [$ffdc]
+    skc
+    jre x984
+    ldaw [$ffdd]
+    adi a, $01
+    daa
+    staw [$ffdd]
+    gti a, $59
+    jre x984
+    mviw [$ffdd], $00
+    ldaw [$ffde]
+    adi a, $01
+    daa
+    staw [$ffde]
+    gti a, $59
+    jre x984
+    mviw [$ffde], $00
+    ldaw [$ffdf]
+    adi a, $01
+    daa
+    lti a, $24
+    mvi a, $00
+    staw [$ffdf]
+    jre x984
 
 calt09f4:
     db $64, $db, $20, $fc, $64, $cb, $20, $fc, $08
