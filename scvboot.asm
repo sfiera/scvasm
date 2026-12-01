@@ -45,7 +45,7 @@ x016:
     jr x016
     dcr b
     jr x016
-    db $68, $ff  ; mvi v, $ff
+    mvi v, $ff
     jre x043
     db $ff, $ff
 
@@ -93,8 +93,8 @@ x043:
     lxi de, $fff1
     lxi hl, $0023
     mvi c, $0e
-    db $31  ; block
-    db $68, $ff  ; mvi v, $ff
+    block
+    mvi v, $ff
     mvi a, $22
     mov mk, a
     lxi sp, $ffd2
@@ -147,9 +147,9 @@ calt00ca:
     ldax [hl+]
     lti a, $0a
     rets
-    db $48, $34  ; sll a
+    shal
 x0d0:
-    db $21  ; table
+    table
     db $73
     dw $0eb6
     dw $0ebe
@@ -162,19 +162,19 @@ x0d0:
     dw $0d03
     dw $0cdb
 calt00e6:
-    db $64, $4e, $80  ; oni h, $80
+    oni h, $80
     ret
 calt00ea:
-    db $64, $17, $ff  ; xri l, $ff
-    db $64, $16, $ff  ; xri h, $ff
+    xri l, $ff
+    xri h, $ff
     inx hl
     ret
 calt00f2:
-    db $64, $4c, $80  ; oni d, $80
+    oni d, $80
     ret
 calt00f6:
-    db $64, $15, $ff  ; xri e, $ff
-    db $64, $14, $ff  ; xri d, $ff
+    xri e, $ff
+    xri d, $ff
     inx de
     ret
 
