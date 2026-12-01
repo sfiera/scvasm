@@ -15,7 +15,7 @@
 #fn row_pair_reducer(out, data) => {
     rev = reduce($le(data), 1, "", reverse_reducer)
     out @ (
-        rev[31:28] @ rev[15:12] @ rev[27:24] @ rev[11:8] @ 
+        rev[31:28] @ rev[15:12] @ rev[27:24] @ rev[11:8] @
         rev[23:20] @ rev[7:4] @rev[19:16] @rev[3:0]
     )
 }
@@ -105,7 +105,7 @@ x043:
     mvi a, $38
     staw [$ffda]
     ei
-    jmp x700
+    jmp main
     db $ff
 
 calt:
@@ -186,7 +186,7 @@ calt00f6:
 
 x100: db $24, $9c, $6c, $d4, $c2, $12, $d3, $ff, $47, $d1, $85, $17, $96, $d9, $21, $4c  ; $.l.....G.....!L
 x110: db $be, $2b, $da, $86, $27, $2a, $df, $39, $a0, $13, $4d, $59, $09, $94, $c8, $c0  ; .+..'*.9..MY....
-x120: db $8a, $cc, $90, $ed, $f8, $a9, $10, $c3, $0c, $b7, $c4, $f1, $a1, $32, $3b, $20  ; .............2; 
+x120: db $8a, $cc, $90, $ed, $f8, $a9, $10, $c3, $0c, $b7, $c4, $f1, $a1, $32, $3b, $20  ; .............2;
 x130: db $4a, $0b, $a4, $e9, $1c, $3e, $a3, $a5, $53, $3a, $72, $ee, $b0, $7a, $fa, $36  ; J....>..S:r..z.6
 x140: db $77, $a7, $44, $08, $2c, $2d, $28, $e4, $d6, $3c, $d5, $d8, $e2, $fb, $0d, $1f  ; w.D.,-(..<......
 x150: db $ba, $19, $22, $c9, $41, $b6, $8b, $ad, $78, $84, $1a, $5d, $35, $04, $43, $e7  ; ..".A...x..]5.C.
@@ -204,23 +204,157 @@ x1f0: db $b1, $6f, $7f, $8d, $f0, $f5, $66, $79, $56, $9f, $01, $0a, $d2, $34, $
 x200:
     #d tiles($incbin("out/font-bios.img.bin"))
 
-x700: db $70, $69, $00, $80, $67, $48, $54, $01, $80, $24, $00, $34, $4a, $3a, $86, $87  ; pi..gHT..$.4J:..
-x710: db $88, $34, $14, $08, $14, $02, $00, $71, $ef, $0a, $2d, $94, $42, $2d, $94, $43  ; .4.....q..-.B-.C
-x720: db $43, $52, $64, $5b, $0f, $c4, $42, $42, $6b, $00, $30, $ef, $ed, $24, $01, $32  ; CRd[..BBk.0..$.2
-x730: db $6b, $04, $69, $02, $3a, $64, $45, $04, $64, $54, $00, $41, $77, $0f, $f5, $53  ; k.i.:dE.dT.Aw..S
-x740: db $f1, $24, $00, $32, $6b, $81, $82, $07, $fe, $3c, $22, $53, $f9, $34, $28, $30  ; .$.2k....<"S.4(0
-x750: db $14, $04, $01, $78, $2a, $34, $38, $30, $6b, $05, $78, $2a, $69, $32, $70, $79  ; ...x*480k.x*i2py
-x760: db $00, $34, $24, $00, $30, $6b, $40, $82, $07, $07, $3c, $82, $47, $01, $69, $01  ; .4$.0k@...<.G.i.
-x770: db $69, $ff, $3c, $22, $22, $53, $f0, $34, $f4, $07, $24, $00, $20, $a9, $6a, $00  ; i.<""S.4..$. .j.
-x780: db $70, $7a, $01, $34, $71, $f0, $32, $80, $24, $00, $32, $6b, $40, $48, $2e, $64  ; pz.4q.2.$.2k@H.d
-x790: db $64, $02, $2a, $34, $ea, $07, $60, $47, $64, $56, $00, $48, $2f, $2a, $70, $c3  ; d.*4..`GdV.H/*p.
-x7a0: db $07, $fe, $3c, $22, $32, $32, $2a, $70, $c3, $07, $fe, $3c, $22, $53, $4f, $dd  ; ..<"22*p...<"SO.
-x7b0: db $24, $00, $30, $6b, $40, $82, $37, $0d, $c6, $2c, $70, $c6, $07, $07, $3a, $22  ; $.0k@.7..,p...:"
-x7c0: db $82, $37, $04, $c5, $69, $00, $70, $e2, $3a, $22, $22, $22, $53, $e7, $80, $80  ; .7..i.p.:"""S...
-x7d0: db $65, $d7, $ff, $ca, $71, $d7, $ff, $65, $d7, $ff, $fc, $71, $d7, $ff, $30, $f0  ; e...q..e...q..0.
-x7e0: db $4f, $a5, $42, $64, $7a, $10, $4f, $98, $4f, $94, $00, $02, $02, $02, $00, $fe  ; O.Bdz.O.O.......
-x7f0: db $fe, $fe, $00, $02
+main:
+    mov a, [$8000]
+    nei a, "H"
+    jmp $8001
+    lxi de, $3400
+    mvix [de], $3a
+    calt $008c
+    calt $008e
+    calt $0090
+    lxi hl, x814
+    lxi bc, $0002
+    mviw [$ffef], $0a
+x71a:
+    ldax [hl+]
+    calt $00a8
+    inr b
+    ldax [hl+]
+    calt $00a8
+    inr c
+    inr c
+    dcr b
+    offi c, $0f
+    jr x72a
+    inr b
+    inr b
+    mvi c, $00
+x72a:
+    dcrw [$ffef]
+    jr x71a
+    lxi de, $3201
+    mvi c, $04
+x732:
+    mvi a, $02
+x734:
+    stax [de]
+    adi e, $04
+    aci d, $00
+    inr a
+    eqi a, $0f
+    jr x734
+    dcr c
+    jr x732
+    lxi de, $3200
+    mvi c, $81
+x746:
+    calt $0084
+    ani a, $fe
+    stax [de+]
+    inx de
+    dcr c
+    jr x746
+    lxi hl, $3028
+    lxi bc, $0104
+    calf x82a
+    lxi hl, $3038
+    mvi c, $05
+    calf x82a
+    mvi a, $32
+    mov [$3400], a
+    lxi de, $3000
+    mvi c, $40
+x767:
+    calt $0084
+    ani a, $07
+    stax [de+]
+    calt $0084
+    oni a, $01
+    mvi a, $01
+    mvi a, $ff
+    stax [de+]
+    inx de
+    inx de
+    dcr c
+    jr x767
+    lxi hl, x7f4
+    lxi de, $2000
+    calt $00d2
+x77e:
+    mvi b, $00
+x780:
+    mov [$3401], b
+    mviw [$fff0], $32
+x787:
+    calt $0080
+    lxi de, $3200
+    mvi c, $40
+x78d:
+    push de
+    sui d, $02
+    ldax [de]
+    lxi hl, x7ea
+    add l, a
+    aci h, $00
+    pop de
+    ldax [de]
+    addx [hl]
+    ani a, $fe
+    stax [de+]
+    inx de
+    inx hl
+    inx hl
+    ldax [de]
+    addx [hl]
+    ani a, $fe
+    stax [de+]
+    inx de
+    dcr c
+    jre x78d
+    lxi de, $3000
+    mvi c, $40
+x7b5:
+    calt $0084
+    lti a, $0d
+    jr x7bf
+    ldax [de+]
+    addx [de-]
+    ani a, $07
+    stax [de]
+x7bf:
+    inx de
+    calt $0084
+    lti a, $04
+    jr x7c9
+    mvi a, $00
+    subx [de]
+    stax [de]
+x7c9:
+    inx de
+    inx de
+    inx de
+    dcr c
+    jr x7b5
+    calt $0080
+    calt $0080
+    neiw [$ffd7], $ff
+    jr x7de
+    mviw [$ffd7], $ff
+x7d7:
+    neiw [$ffd7], $ff
+    jr x7d7
+    mviw [$ffd7], $ff
+x7de:
+    dcrw [$fff0]
+    jre x787
+    inr b
+    eqi b, $10
+    jre x780
+    jre x77e
 
+x7ea:
+    db $00, $02, $02, $02, $00, $fe, $fe, $fe, $00, $02
 x7f4:
     #d tiles($incbin("out/balloon.img.bin"))
 x814:
@@ -229,8 +363,20 @@ x81e:
     #d "TEST DISPLAY"
 
 x82a:
-    db $0f, $3c, $69, $0f, $3c, $0e  ; .<i.<.
-x830: db $3c, $64, $46, $10, $0a, $3c, $42, $53, $f1, $08
+    mov a, l
+    stax [de+]
+    mvi a, $0f
+    stax [de+]
+    mov a, h
+    stax [de+]
+    adi h, $10
+    mov a, b
+    stax [de+]
+    inr b
+    dcr c
+    jr x82a
+    ret
+
 x83a:
     db $48, $0e, $48, $1e, $68, $ff  ; <dF..<BS..H.H.h.
 x840: db $28, $da, $07, $07, $48, $34, $21, $73, $58, $08, $6e, $08, $7c, $08, $8d, $08  ; (...H4!sX.n.|...
