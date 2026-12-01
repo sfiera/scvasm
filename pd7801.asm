@@ -24,6 +24,16 @@
     c => 3`3
 }
 
+#subruledef pd7801_r3 {
+    v => 0`3
+    b => 2`3
+    c => 3`3
+    d => 4`3
+    e => 5`3
+    h => 6`3
+    l => 7`3
+}
+
 #subruledef pd7801_sr {
     pa  => 0`4
     pb  => 1`4
@@ -137,6 +147,8 @@
     mov {reg: pd7801_r}, [{addr: i16}] => $706 @ %1 @ reg @ $le(addr)
     mov [{addr: i16}], {reg: pd7801_r} => $707 @ %1 @ reg @ $le(addr)
     mvi {reg: pd7801_r}, {value: i8} => $6 @ %1 @ reg @ value
+    mviw [{reg: pd7801_wa}], {value: i8} => $71 @ reg @ value
+    mvix [{reg: pd7801_rp1}], {value: i8} => $4 @ %10 @ reg`2 @ value
     staw [{addr: pd7801_wa}] => $38 @ addr
     ldaw [{addr: pd7801_wa}] => $28 @ addr
     stax [{reg: pd7801_rpa}] => $3 @ %1 @ reg
@@ -161,32 +173,49 @@
 
     ; Arithmetic
     add     a, {reg: pd7801_r}   => $60C @ %0 @ reg
+    add     {reg: pd7801_r3}, a  => $604 @ %0 @ reg
     addx    [{reg: pd7801_rpa}]  => $70C @ %0 @ reg
     adc     a, {reg: pd7801_r}   => $60D @ %0 @ reg
+    adc     {reg: pd7801_r3}, a  => $605 @ %0 @ reg
     adcx    [{reg: pd7801_rpa}]  => $70D @ %0 @ reg
     sub     a, {reg: pd7801_r}   => $60E @ %0 @ reg
+    sub     {reg: pd7801_r3}, a  => $606 @ %0 @ reg
     subx    [{reg: pd7801_rpa}]  => $70E @ %0 @ reg
     sbb     a, {reg: pd7801_r}   => $60F @ %0 @ reg
+    sbb     {reg: pd7801_r3}, a  => $607 @ %0 @ reg
     sbbx    [{reg: pd7801_rpa}]  => $70F @ %0 @ reg
     addnc   a, {reg: pd7801_r}   => $60A @ %0 @ reg  ; skip: no carry
+    addnc   {reg: pd7801_r3}, a  => $602 @ %0 @ reg  ; skip: no carry
     addncx  [{reg: pd7801_rpa}]  => $70A @ %0 @ reg  ; skip: no carry
     subnb   a, {reg: pd7801_r}   => $60B @ %0 @ reg  ; skip: no borrow
+    subnb   {reg: pd7801_r3}, a  => $603 @ %0 @ reg  ; skip: no borrow
     subnbx  [{reg: pd7801_rpa}]  => $70B @ %0 @ reg  ; skip: no borrow
+
+    ; Logical
     ana     a, {reg: pd7801_r}   => $608 @ %1 @ reg
+    ana     {reg: pd7801_r3}, a  => $600 @ %1 @ reg
     anax    [{reg: pd7801_rpa}]  => $708 @ %1 @ reg
     ora     a, {reg: pd7801_r}   => $609 @ %1 @ reg
+    ora     {reg: pd7801_r3}, a  => $601 @ %1 @ reg
     orax    [{reg: pd7801_rpa}]  => $709 @ %1 @ reg
     xra     a, {reg: pd7801_r}   => $609 @ %0 @ reg
+    xra     {reg: pd7801_r3}, a  => $601 @ %0 @ reg
     xrax    [{reg: pd7801_rpa}]  => $709 @ %0 @ reg
     gta     a, {reg: pd7801_r}   => $60A @ %1 @ reg  ; skip: no borrow
+    gta     {reg: pd7801_r3}, a  => $602 @ %1 @ reg  ; skip: no borrow
     gtax    [{reg: pd7801_rpa}]  => $70A @ %1 @ reg  ; skip: no borrow
     lta     a, {reg: pd7801_r}   => $60B @ %1 @ reg  ; skip: borrow
+    lta     {reg: pd7801_r3}, a  => $603 @ %1 @ reg  ; skip: borrow
     ltax    [{reg: pd7801_rpa}]  => $70B @ %1 @ reg  ; skip: borrow
+    ona     a, {reg: pd7801_r}   => $60C @ %1 @ reg  ; skip: borrow
     onax    [{reg: pd7801_rpa}]  => $70C @ %1 @ reg  ; skip: no zero
+    offa    a, {reg: pd7801_r}   => $60D @ %1 @ reg  ; skip: borrow
     offax   [{reg: pd7801_rpa}]  => $70D @ %1 @ reg  ; skip: zero
     nea     a, {reg: pd7801_r}   => $60E @ %1 @ reg  ; skip: no zero
+    nea     {reg: pd7801_r3}, a  => $606 @ %1 @ reg  ; skip: no zero
     neax    [{reg: pd7801_rpa}]  => $70E @ %1 @ reg  ; skip: no zero
     eqa     a, {reg: pd7801_r}   => $60F @ %1 @ reg  ; skip: zero
+    eqa     {reg: pd7801_r3}, a  => $607 @ %1 @ reg  ; skip: zero
     eqax    [{reg: pd7801_rpa}]  => $70F @ %1 @ reg  ; skip: zero
 
     ; Immediate Data Transfer (Accumulator)
@@ -224,12 +253,38 @@
     eqi    {reg: pd7801_r}, {value: i8}  => $647 @ %1 @ reg @ value  ; skip: zero
 
     ; Immediate Data Transfer (Special Register)
-    ani  {port: pd7801_sr2}, {value: i8} => $648 @ %10 @ port @ value
-    ori  {port: pd7801_sr2}, {value: i8} => $649 @ %10 @ port @ value
-    offi {port: pd7801_sr2}, {value: i8} => $64d @ %10 @ port @ value  ; skip: no zero
-    oni  {port: pd7801_sr2}, {value: i8} => $64c @ %10 @ port @ value  ; skip: zero
+    xri    {port: pd7801_sr2}, {value: i8} => $649 @ %00 @ port @ value
+    adinc  {port: pd7801_sr2}, {value: i8} => $64A @ %00 @ port @ value  ; skip: no carry
+    suinb  {port: pd7801_sr2}, {value: i8} => $64B @ %00 @ port @ value  ; skip: no borrow
+    adi    {port: pd7801_sr2}, {value: i8} => $64C @ %00 @ port @ value
+    aci    {port: pd7801_sr2}, {value: i8} => $64D @ %00 @ port @ value
+    sui    {port: pd7801_sr2}, {value: i8} => $64E @ %00 @ port @ value
+    sbi    {port: pd7801_sr2}, {value: i8} => $64F @ %00 @ port @ value
+    ani    {port: pd7801_sr2}, {value: i8} => $648 @ %10 @ port @ value
+    ori    {port: pd7801_sr2}, {value: i8} => $649 @ %10 @ port @ value
+    gti    {port: pd7801_sr2}, {value: i8} => $64A @ %10 @ port @ value
+    lti    {port: pd7801_sr2}, {value: i8} => $64B @ %10 @ port @ value
+    oni    {port: pd7801_sr2}, {value: i8} => $64C @ %10 @ port @ value  ; skip: zero
+    offi   {port: pd7801_sr2}, {value: i8} => $64D @ %10 @ port @ value  ; skip: no zero
+    nei    {port: pd7801_sr2}, {value: i8} => $64E @ %10 @ port @ value  ; skip: no zero
+    eqi    {port: pd7801_sr2}, {value: i8} => $64F @ %10 @ port @ value  ; skip: zero
 
     ; Working Register
+    xraw    [{reg: pd7801_wa}] => $749 @ %0 @ reg
+    addncw  [{reg: pd7801_wa}] => $74A @ %0 @ reg  ; skip: no carry
+    subnbw  [{reg: pd7801_wa}] => $74B @ %0 @ reg  ; skip: no borrow
+    addw    [{reg: pd7801_wa}] => $74C @ %0 @ reg
+    adcw    [{reg: pd7801_wa}] => $74D @ %0 @ reg
+    subw    [{reg: pd7801_wa}] => $74E @ %0 @ reg
+    sbbw    [{reg: pd7801_wa}] => $74F @ %0 @ reg
+    anaw    [{reg: pd7801_wa}] => $748 @ %1 @ reg
+    oraw    [{reg: pd7801_wa}] => $749 @ %1 @ reg
+    gtaw    [{reg: pd7801_wa}] => $74A @ %1 @ reg  ; skip: no borrow
+    ltaw    [{reg: pd7801_wa}] => $74B @ %1 @ reg  ; skip: borrow
+    onaw    [{reg: pd7801_wa}] => $74C @ %1 @ reg  ; skip: no zero
+    offaw   [{reg: pd7801_wa}] => $74D @ %1 @ reg  ; skip: zero
+    neaw    [{reg: pd7801_wa}] => $74E @ %1 @ reg  ; skip: no zero
+    eqaw    [{reg: pd7801_wa}] => $74F @ %1 @ reg  ; skip: zero
     aniw    [{addr: pd7801_wa}], {value: i8} => $05 @ addr @ value
     oriw    [{addr: pd7801_wa}], {value: i8} => $15 @ addr @ value
     gtiw    [{addr: pd7801_wa}], {value: i8} => $25 @ addr @ value  ; skip: no borrow
@@ -272,8 +327,10 @@
 
     ; Call
     call {addr: i16} => $44 @ $le(addr)
+    calb => $63
     calf {addr: pd7801_calf_addr} => %0111 @ addr
     calt {addr: pd7801_calt_addr} => %10 @ addr
+    softi => $72
 
     ; Return
     ret => $08
@@ -281,21 +338,29 @@
     reti => $62
 
     ; Skip
+    bit {b: u3}, [{addr: pd7801_wa}] => $5 @ %1 @ b @ addr  ; skip: [addr] bit b == 1
+    skc                     => $480A        ; skip: cy == 0
     sknc                    => $481A        ; skip: cy == 0
+    skz                     => $480C        ; skip: z == 0
     sknz                    => $481C        ; skip: z == 0
+    skit {flag: pd7801_f}   => $480 @ flag  ; skip: f == 0
     sknit {flag: pd7801_f}  => $481 @ flag  ; skip: f == 0
 
     ; CPU Control
     nop => $00
     ei  => $4820
     di  => $4824
+    hlt => $01
 
     ; Serial Port Control
     sio => $09
     stm => $19
 
-    ; Port E Control
+    ; Input/Output
+    in {val: u8} => $4C @ val
+    out {val: u8} => $4D @ val
     pex => $482D
+    pen => $482C
     per => $483C
 
     ; Data Directives
