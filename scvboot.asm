@@ -51,18 +51,22 @@ x016:
 
 int2:
     jmp $fffa
+
+int_handlers:
+.int0:
     ei
     reti
-
-x026:
+.intt:
     jmp x83a
+.int1:
     ei
     reti
-
-x02C:
+.int2:
     jmp x951
+.ints:
     ei
     reti
+.end:
 
 x032:
     db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
@@ -91,8 +95,8 @@ x043:
     staw [$ffdc]
     ori pc, $ff
     lxi de, $fff1
-    lxi hl, $0023
-    mvi c, $0e
+    lxi hl, int_handlers
+    mvi c, int_handlers.end - int_handlers - 1
     block
     mvi v, $ff
     mvi a, $22
