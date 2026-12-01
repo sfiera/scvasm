@@ -23,14 +23,86 @@
 #fn tiles(data) => reduce(data, 32, "", row_pair_reducer)
 
 reset:
-x000: db $48, $24, $d0, $ff, $54, $f1, $ff, $ff, $54, $f4, $ff, $ff, $ff, $ff, $ff, $ff  ; H$..T...T.......
-x010: db $54, $f7, $ff, $14, $90, $5b, $53, $fe, $52, $fc, $68, $ff, $4e, $25, $ff, $ff  ; T....[S.R.h.N%..
-x020: db $54, $fa, $ff, $48, $20, $62, $54, $3a, $08, $48, $20, $62, $54, $51, $09, $48  ; T..H bT:.H bTQ.H
-x030: db $20, $62, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff  ;  b..............
-x040: db $54, $fd, $ff, $69, $f7, $4d, $c2, $69, $ff, $4d, $c5, $4d, $c0, $4d, $c4, $69  ; T..i.M.i.M.M.M.i
-x050: db $00, $34, $00, $34, $3d, $3d, $3d, $3b, $34, $e0, $ff, $3d, $3d, $3d, $3b, $38  ; .4.4===;4..===;8
-x060: db $dc, $64, $9a, $ff, $24, $f1, $ff, $34, $23, $00, $6b, $0e, $31, $68, $ff, $69  ; .d..$..4#.k.1h.i
-x070: db $22, $4d, $c3, $04, $d2, $ff, $69, $38, $38, $da, $48, $20, $54, $00, $07, $ff  ; "M....i88.H T...
+    di
+    jr x013
+    db $ff
+
+int0:
+    jmp $fff1
+    db $ff
+
+intt:
+    jmp $fff4
+    db $ff, $ff, $ff, $ff, $ff
+
+int1:
+    jmp $fff7
+
+x013:
+    lxi bc, $5b90
+x016:
+    dcr c
+    jr x016
+    dcr b
+    jr x016
+    db $68, $ff  ; mvi v, $ff
+    jre x043
+    db $ff, $ff
+
+int2:
+    jmp $fffa
+    ei
+    reti
+
+x026:
+    jmp x83a
+    ei
+    reti
+
+x02C:
+    jmp x951
+    ei
+    reti
+
+x032:
+    db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
+
+ints:
+    jmp $fffd
+
+x043:
+    mvi a, $f7
+    mov pc, a
+    mvi a, $ff
+    mov mc, a
+    mov pa, a
+    mov mb, a
+    mvi a, $00
+    lxi hl, $3400
+    stax [hl+]
+    stax [hl+]
+    stax [hl+]
+    stax [hl]
+    lxi hl, $ffe0
+    stax [hl+]
+    stax [hl+]
+    stax [hl+]
+    stax [hl]
+    staw [$ffdc]
+    ori pc, $ff
+    lxi de, $fff1
+    lxi hl, $0023
+    mvi c, $0e
+    db $31  ; block
+    db $68, $ff  ; mvi v, $ff
+    mvi a, $22
+    mov mk, a
+    lxi sp, $ffd2
+    mvi a, $38
+    staw [$ffda]
+    ei
+    jmp x700
+    db $ff
 
 calt:
     dw calt09f4
@@ -72,19 +144,42 @@ calt:
     dw calt0e2e
 
 calt00ca:
-    db $2d, $37, $0a, $18, $48, $34  ; -7..H4
+    ldax [hl+]
+    lti a, $0a
+    rets
+    db $48, $34  ; sll a
 x0d0:
-    db $21, $73, $b6, $0e, $be, $0e, $94, $0f, $fe, $0e, $9b, $0f, $a2, $0f, $a9, $0f  ; !s..............
-x0e0:
-    db $74, $0f, $03, $0d, $db, $0c
+    db $21  ; table
+    db $73
+    dw $0eb6
+    dw $0ebe
+    dw $0f94
+    dw $0efe
+    dw $0f9b
+    dw $0fa2
+    dw $0fa9
+    dw $0f74
+    dw $0d03
+    dw $0cdb
 calt00e6:
-    db $64, $4e, $80, $08
+    db $64, $4e, $80  ; oni h, $80
+    ret
 calt00ea:
-    db $64, $17, $ff, $64, $16, $ff, $32, $08
+    db $64, $17, $ff  ; xri l, $ff
+    db $64, $16, $ff  ; xri h, $ff
+    inx hl
+    ret
 calt00f2:
-    db $64, $4c, $80, $08
+    db $64, $4c, $80  ; oni d, $80
+    ret
 calt00f6:
-    db $64, $15, $ff, $64, $14, $ff, $22, $08, $ff, $ff  ; 2.dL..d..d.."...
+    db $64, $15, $ff  ; xri e, $ff
+    db $64, $14, $ff  ; xri d, $ff
+    inx de
+    ret
+
+    db $ff, $ff
+
 x100: db $24, $9c, $6c, $d4, $c2, $12, $d3, $ff, $47, $d1, $85, $17, $96, $d9, $21, $4c  ; $.l.....G.....!L
 x110: db $be, $2b, $da, $86, $27, $2a, $df, $39, $a0, $13, $4d, $59, $09, $94, $c8, $c0  ; .+..'*.9..MY....
 x120: db $8a, $cc, $90, $ed, $f8, $a9, $10, $c3, $0c, $b7, $c4, $f1, $a1, $32, $3b, $20  ; .............2; 
@@ -131,7 +226,9 @@ x81e:
 
 x82a:
     db $0f, $3c, $69, $0f, $3c, $0e  ; .<i.<.
-x830: db $3c, $64, $46, $10, $0a, $3c, $42, $53, $f1, $08, $48, $0e, $48, $1e, $68, $ff  ; <dF..<BS..H.H.h.
+x830: db $3c, $64, $46, $10, $0a, $3c, $42, $53, $f1, $08
+x83a:
+    db $48, $0e, $48, $1e, $68, $ff  ; <dF..<BS..H.H.h.
 x840: db $28, $da, $07, $07, $48, $34, $21, $73, $58, $08, $6e, $08, $7c, $08, $8d, $08  ; (...H4!sX.n.|...
 x850: db $9b, $08, $aa, $08, $bb, $08, $bb, $08, $69, $f9, $4d, $c6, $69, $00, $4d, $c7  ; ........i.M.i.M.
 x860: db $19, $69, $7d, $4d, $c0, $20, $da, $48, $1f, $48, $0f, $48, $20, $62, $4c, $c1  ; .i}M. .H.H.H bL.
@@ -149,7 +246,9 @@ x910: db $48, $37, $48, $37, $48, $37, $48, $35, $48, $35, $48, $35, $79, $22, $
 x920: db $4f, $45, $17, $f8, $48, $37, $48, $30, $48, $37, $48, $30, $64, $4b, $01, $07  ; OE..H7H0H7H0dK..
 x930: db $df, $38, $d6, $15, $d6, $0f, $07, $0f, $21, $d0, $f0, $f0, $f0, $f7, $f0, $f0  ; .8......!.......
 x940: db $f1, $f8, $f0, $f5, $f0, $f6, $f3, $f4, $f2, $f0, $0b, $74, $88, $d6, $16, $f0  ; ...........t....
-x950: db $08, $48, $0e, $68, $ff, $64, $93, $20, $64, $db, $20, $4e, $2c, $64, $da, $01  ; .H.h.d. d. N,d..
+x950: db $08
+
+x951: db $48, $0e, $68, $ff, $64, $93, $20, $64, $db, $20, $4e, $2c, $64, $da, $01  ; .H.h.d. d. N,d..
 x960: db $4e, $22, $48, $24, $64, $8a, $f7, $48, $3e, $34, $00, $36, $64, $9a, $08, $48  ; N"H$d..H>4.6d..H
 x970: db $03, $fd, $48, $02, $00, $7f, $b0, $64, $da, $01, $fc, $7f, $b0, $48, $3f, $15  ; ..H....d.....H?.
 x980: db $da, $80, $4f, $d1, $48, $0f, $48, $20, $62, $69, $bd, $4d, $c6, $69, $06, $4d  ; ..O.H.H bi.M.i.M
