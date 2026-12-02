@@ -40,11 +40,11 @@ int1:
 
 x013:
     lxi bc, $5b90
-x016:
+.x016:
     dcr c
-    jr x016
+    jr .x016
     dcr b
-    jr x016
+    jr .x016
     mvi v, $ff
     jre x043
     db $ff, $ff
@@ -152,7 +152,6 @@ calt00ca:
     lti a, $0a
     rets
     shal
-x0d0:
     table
     jb
     dw xeb6
@@ -165,17 +164,21 @@ x0d0:
     dw xf74
     dw xd03
     dw xcdb
+
 calt00e6:
     oni h, $80
     ret
+
 calt00ea:
     xri l, $ff
     xri h, $ff
     inx hl
     ret
+
 calt00f2:
     oni d, $80
     ret
+
 calt00f6:
     xri e, $ff
     xri d, $ff
@@ -216,7 +219,7 @@ main:
     lxi hl, x814
     lxi bc, $0002
     mviw [$ffef], $0a
-x71a:
+.x71a:
     ldax [hl+]
     calt $00a8
     inr b
@@ -226,35 +229,35 @@ x71a:
     inr c
     dcr b
     offi c, $0f
-    jr x72a
+    jr .x72a
     inr b
     inr b
     mvi c, $00
-x72a:
+.x72a:
     dcrw [$ffef]
-    jr x71a
+    jr .x71a
     lxi de, $3201
     mvi c, $04
-x732:
+.x732:
     mvi a, $02
-x734:
+.x734:
     stax [de]
     adi e, $04
     aci d, $00
     inr a
     eqi a, $0f
-    jr x734
+    jr .x734
     dcr c
-    jr x732
+    jr .x732
     lxi de, $3200
     mvi c, $81
-x746:
+.x746:
     calt $0084
     ani a, $fe
     stax [de+]
     inx de
     dcr c
-    jr x746
+    jr .x746
     lxi hl, $3028
     lxi bc, $0104
     calf x82a
@@ -265,7 +268,7 @@ x746:
     mov [$3400], a
     lxi de, $3000
     mvi c, $40
-x767:
+.x767:
     calt $0084
     ani a, $07
     stax [de+]
@@ -277,20 +280,20 @@ x767:
     inx de
     inx de
     dcr c
-    jr x767
+    jr .x767
     lxi hl, x7f4
     lxi de, $2000
     calt $00d2
-x77e:
+.x77e:
     mvi b, $00
-x780:
+.x780:
     mov [$3401], b
     mviw [$fff0], $32
-x787:
+.x787:
     calt $0080
     lxi de, $3200
     mvi c, $40
-x78d:
+.x78d:
     push de
     sui d, $02
     ldax [de]
@@ -311,47 +314,47 @@ x78d:
     stax [de+]
     inx de
     dcr c
-    jre x78d
+    jre .x78d
     lxi de, $3000
     mvi c, $40
-x7b5:
+.x7b5:
     calt $0084
     lti a, $0d
-    jr x7bf
+    jr .x7bf
     ldax [de+]
     addx [de-]
     ani a, $07
     stax [de]
-x7bf:
+.x7bf:
     inx de
     calt $0084
     lti a, $04
-    jr x7c9
+    jr .x7c9
     mvi a, $00
     subx [de]
     stax [de]
-x7c9:
+.x7c9:
     inx de
     inx de
     inx de
     dcr c
-    jr x7b5
+    jr .x7b5
     calt $0080
     calt $0080
     neiw [$ffd7], $ff
-    jr x7de
+    jr .x7de
     mviw [$ffd7], $ff
-x7d7:
+.x7d7:
     neiw [$ffd7], $ff
-    jr x7d7
+    jr .x7d7
     mviw [$ffd7], $ff
-x7de:
+.x7de:
     dcrw [$fff0]
-    jre x787
+    jre .x787
     inr b
     eqi b, $10
-    jre x780
-    jre x77e
+    jre .x780
+    jre .x77e
 
 x7ea:
     db $00, $02, $02, $02, $00, $fe, $fe, $fe, $00, $02
@@ -386,16 +389,16 @@ x83a:
     shal
     table
     jb
-    dw x858
-    dw x86e
-    dw x87c
-    dw x88d
-    dw x89b
-    dw x8aa
-    dw x8bb
-    dw x8bb
+    dw .x858
+    dw .x86e
+    dw .x87c
+    dw .x88d
+    dw .x89b
+    dw .x8aa
+    dw .x8bb
+    dw .x8bb
 
-x858:
+.x858:
     mvi a, $f9
     mov tm0, a
     mvi a, $00
@@ -403,26 +406,26 @@ x858:
     stm
     mvi a, $7d
 
-x863:
+.x863:
     mov pa, a
     inrw [$ffda]
 
-x867:
+.x867:
     pop bc
     pop va
     ei
     reti
 
-x86e:
+.x86e:
     mov a, pb
     staw [$ffd6]
     oriw [$ffd6], $3f
     ori a, $c0
     staw [$ffd5]
     mvi a, $bf
-    jr x863
+    jr .x863
 
-x87c:
+.x87c:
     mov a, pb
     shar
     shar
@@ -430,27 +433,27 @@ x87c:
     anaw [$ffd6]
     staw [$ffd6]
     mvi a, $df
-    jre x863
+    jre .x863
 
-x88d:
+.x88d:
     mov a, pb
     calt $0088
     ori a, $f3
     anaw [$ffd6]
     staw [$ffd3]
     mvi a, $ee
-    jre x863
+    jre .x863
 
-x89b:
+.x89b:
     mov a, pb
     staw [$ffd6]
     oriw [$ffd6], $3f
     ori a, $c0
     staw [$ffd4]
     mvi a, $f7
-    jre x863
+    jre .x863
 
-x8aa:
+.x8aa:
     mov a, pb
     shar
     shar
@@ -458,9 +461,9 @@ x8aa:
     anaw [$ffd6]
     staw [$ffd6]
     mvi a, $fb
-    jre x863
+    jre .x863
 
-x8bb:
+.x8bb:
     ori mk, $02
     mov a, pb
     calt $0088
@@ -471,38 +474,38 @@ x8bb:
     mov pa, a
     aniw [$ffda], $f8
     bit 4, [$ffda]
-    jre x8fe
+    jre .x8fe
     ldaw [$ffd2]
     anaw [$ffd3]
     ori a, $03
     eqi a, $ff
-    jr x8e4
+    jr .x8e4
     mviw [$ffd7], $ff
     oriw [$ffda], $08
-    jr x8fe
-x8e4:
+    jr .x8fe
+.x8e4:
     bit 3, [$ffda]
-    jr x8fe
+    jr .x8fe
     mvi b, $0b
     ldaw [$ffd3]
-x8eb:
+.x8eb:
     mvi c, $05
-x8ed:
+.x8ed:
     shal
     skc
-    jr x8f8
+    jr .x8f8
     dcr b
     dcr c
-    jr x8ed
+    jr .x8ed
     ldaw [$ffd2]
-    jr x8eb
-x8f8:
+    jr .x8eb
+.x8f8:
     mov a, b
     staw [$ffd7]
     aniw [$ffda], $f7
-x8fe:
+.x8fe:
     bit 5, [$ffda]
-    jre x867
+    jre .x867
     ldaw [$ffd5]
     mov c, a
     ldaw [$ffd4]
@@ -519,7 +522,8 @@ x8fe:
     shar
     calf x922
     staw [$ffd9]
-    jre x867
+    jre .x867
+
 x922:
     ori a, $f8
     shcr
@@ -532,7 +536,7 @@ x922:
     oriw [$ffd6], $0f
     ani a, $0f
     table
-    jr x94a
+    jr .x94a
     db $f0
     db $f0
     db $f0
@@ -549,7 +553,7 @@ x922:
     db $f4
     db $f2
     db $f0
-x94a:
+.x94a:
     mov a, c
     anaw [$ffd6]
     xri a, $f0
@@ -558,35 +562,35 @@ x94a:
 x951:
     push va
     mvi v, $ff
-x955:
+.x955:
     xri mk, $20
     offi mk, $20
-    jre x989
+    jre .x989
     offi pc, $01
-    jre x984
+    jre .x984
     di
     ani pc, $f7
     push hl
     lxi hl, $3600
     ori pc, $08
-x96f:
+.x96f:
     skit f2
-    jr x96f
+    jr .x96f
     skit f1
     nop
     calf xfb0
-x977:
+.x977:
     offi pc, $01
-    jr x977
+    jr .x977
     calf xfb0
     pop hl
     oriw [$ffda], $80
-    jre x955
-x984:
+    jre .x955
+.x984:
     pop va
     ei
     reti
-x989:
+.x989:
     mvi a, $bd
     mov tm0, a
     mvi a, $06
@@ -602,42 +606,42 @@ x989:
     nop
     staw [$ffdc]
     oni a, $04
-    jr x984
+    jr .x984
     offi a, $02
-    jr x9c2
+    jr .x9c2
     oni a, $01
-    jre x984
+    jre .x984
     offi pc, $04
-    jr x9c1
+    jr .x9c1
     offi a, $f0
-    jre x984
+    jre .x984
     oniw [$ffdd], $f0
-    jr x9c1
+    jr .x9c1
     eqiw [$ffdd], $35
-    jre x984
+    jre .x984
     offiw [$ffde], $01
-    jre x984
-x9c1:
+    jre .x984
+.x9c1:
     inr a
-x9c2:
+.x9c2:
     adi a, $04
     daa
     staw [$ffdc]
     skc
-    jre x984
+    jre .x984
     ldaw [$ffdd]
     adi a, $01
     daa
     staw [$ffdd]
     gti a, $59
-    jre x984
+    jre .x984
     mviw [$ffdd], $00
     ldaw [$ffde]
     adi a, $01
     daa
     staw [$ffde]
     gti a, $59
-    jre x984
+    jre .x984
     mviw [$ffde], $00
     ldaw [$ffdf]
     adi a, $01
@@ -645,14 +649,14 @@ x9c2:
     lti a, $24
     mvi a, $00
     staw [$ffdf]
-    jre x984
+    jre .x984
 
 calt09f4:
     offi mk, $20
     jr calt09f4
-x9f8:
+.x9f8:
     oni mk, $20
-    jr x9f8
+    jr .x9f8
     ret
 
 calt09fd:
@@ -678,6 +682,7 @@ calt0a02:
 calt0a1b:
     lxi hl, $3000
     lxi de, $3001
+
 xa21:
     mvix [hl], $00
     mvi c, $fe
@@ -694,7 +699,7 @@ calt0a28:
 calt0a30:
     lxi hl, $30fb
     mvi b, $0f
-xa35:
+.xa35:
     adi l, $07
     oni b, $08
     mvi h, $31
@@ -705,7 +710,7 @@ xa35:
     mvi c, $18
     block
     dcr b
-    jr xa35
+    jr .xa35
     ret
 
 calt0a4a:
@@ -713,10 +718,10 @@ calt0a4a:
     lxi de, $2001
     lxi bc, $0ffe
     mvix [hl], $00
-xa55:
+.xa55:
     block
     dcr b
-    jr xa55
+    jr .xa55
     ret
 
 calt0a59:
@@ -736,18 +741,18 @@ calt0a59:
     mov a, l
     push va
     suinb a, $20
-    jr xa82
+    jr .xa82
     gti a, $5f
-    jr xa84
+    jr .xa84
     gti a, $7f
-    jr xa82
+    jr .xa82
     lti a, $c0
-    jr xa82
+    jr .xa82
     sui a, $20
-    jr xa84
-xa82:
+    jr .xa84
+.xa82:
     mvi a, $00
-xa84:
+.xa84:
     mov b, a
     mvi l, $00
     offi a, $10
@@ -760,14 +765,14 @@ xa84:
     shar
     add h, a
     mvi b, $03
-xa98:
+.xa98:
     mvi c, $01
     block
     adi e, $02
     adinc l, $02
     adi h, $01
     dcr b
-    jr xa98
+    jr .xa98
     pop va
     pop bc
     pop de
@@ -783,24 +788,24 @@ calt0aaf:
     adi a, $1f
     mov l, a
     mvi b, $0f
-xabb:
+.xabb:
     ldax [de]
     mov c, a
     ldax [hl]
     push bc
     mvi b, $07
-xac2:
+.xac2:
     ral
     rcr
     dcr b
-    jr xac2
+    jr .xac2
     ral
     stax [hl-]
     mov a, c
     stax [de+]
     pop bc
     dcr b
-    jr xabb
+    jr .xabb
     adi e, $10
     aci d, $00
     jre xb14
@@ -813,17 +818,17 @@ calt0ad9:
     mov a, e
     mov l, a
     mvi b, $03
-xae3:
+.xae3:
     adi l, $1f
     mvi a, $00
     mvi c, $07
-xaea:
+.xaea:
     rld
     sui l, $04
     dcr c
-    jr xaea
+    jr .xaea
     dcr b
-    jr xae3
+    jr .xae3
     jr xb0e
 
 calt0af4:
@@ -834,20 +839,22 @@ calt0af4:
     mov a, e
     mov l, a
     mvi b, $03
-xafe:
+.xafe:
     mvi a, $00
     mvi c, $07
-xb02:
+.xb02:
     rrd
     adi l, $04
     dcr c
-    jr xb02
+    jr .xb02
     sui l, $1f
     dcr b
-    jr xafe
+    jr .xafe
+
 xb0e:
     adi e, $20
     aci d, $00
+
 xb14:
     pop hl
     pop bc
@@ -858,10 +865,10 @@ calt0b19:
     push hl
     adi e, $1f
     mvi b, $07
-xb22:
+.xb22:
     mvi h, $00
     mvi c, $03
-xb26:
+.xb26:
     mov a, h
     mov l, a
     ldax [de]
@@ -876,9 +883,9 @@ xb26:
     ora a, l
     stax [de-]
     dcr c
-    jr xb26
+    jr .xb26
     dcr b
-    jr xb22
+    jr .xb22
     adi e, $21
     aci d, $00
     jre xb14
@@ -887,10 +894,10 @@ calt0b46:
     push bc
     push hl
     mvi b, $07
-xb4c:
+.xb4c:
     mvi h, $00
     mvi c, $03
-xb50:
+.xb50:
     mov a, h
     mov l, a
     ldax [de]
@@ -905,9 +912,9 @@ xb50:
     ora a, l
     stax [de+]
     dcr c
-    jr xb50
+    jr .xb50
     dcr b
-    jr xb4c
+    jr .xb4c
     jre xb14
 
 calt0b6a:
@@ -918,7 +925,7 @@ calt0b6a:
     mov a, e
     mov l, a
     mvi b, $1f
-xb74:
+.xb74:
     mvi a, $00
     rld
     mov c, a
@@ -926,13 +933,13 @@ xb74:
     ora a, c
     stax [hl+]
     dcr b
-    jr xb74
+    jr .xb74
     sui l, $04
     sbi h, $00
     mvi b, $03
-xb87:
+.xb87:
     mvi c, $03
-xb89:
+.xb89:
     ldax [hl]
     ex
     ldax [de]
@@ -940,11 +947,11 @@ xb89:
     ex
     stax [de+]
     dcr c
-    jr xb89
+    jr .xb89
     sui l, $08
     sbi h, $00
     dcr b
-    jr xb87
+    jr .xb87
     adi e, $10
     aci d, $00
     jre xb14
@@ -957,39 +964,39 @@ calt0ba1:
     mov a, e
     mov l, a
     mvi a, $1f
-xbab:
+.xbab:
     mov d, a
     rrd
     ex
     ldax [hl]
     mvi b, $03
-xbb2:
+.xbb2:
     shar
     rcl
     dcr b
-    jr xbb2
+    jr .xbb2
     ex
     mvi b, $03
-xbbb:
+.xbbb:
     shar
     rcl
     dcr b
-    jr xbbb
+    jr .xbbb
     mov a, c
     stax [hl+]
     mov a, d
     dcr a
-    jr xbab
+    jr .xbab
     ldax [hl-]
     mov a, h
     mov d, a
     mvi b, $07
-xbcb:
+.xbcb:
     mov a, l
     sui a, $03
     mov e, a
     mvi c, $01
-xbd1:
+.xbd1:
     ldax [hl]
     ex
     ldax [de]
@@ -997,18 +1004,20 @@ xbd1:
     ex
     stax [de+]
     dcr c
-    jr xbd1
+    jr .xbd1
     sui l, $02
     dcr b
-    jr xbcb
+    jr .xbcb
     sui e, $02
     jre xb0e
+
 calt0be3:
     oriw [$fff0], $01
     jr xbea
 
 calt0be7:
     aniw [$fff0], $fe
+
 xbea:
     push bc
     push hl
@@ -1016,87 +1025,87 @@ xbea:
     mov a, e
     staw [$ffec]
     mviw [$ffef], $01
-xbf7:
+.xbf7:
     mviw [$ffed], $01
-xbfa:
+.xbfa:
     mviw [$ffee], $01
-xbfd:
+.xbfd:
     ldaw [$ffed]
     mov b, a
     ldaw [$ffee]
     mov c, a
     mviw [$ffeb], $03
-xc06:
+.xc06:
     calf xcab
     ldax [de]
     stax [hl+]
     calf xcba
     dcrw [$ffeb]
-    jr xc06
+    jr .xc06
     sui l, $04
     bit 0, [$fff0]
     calf xcc4
     calf xcba
     mviw [$ffeb], $03
-xc1b:
+.xc1b:
     calf xcab
     ldax [hl+]
     stax [de]
     calf xcba
     dcrw [$ffeb]
-    jr xc1b
+    jr .xc1b
     sui l, $04
     dcrw [$ffee]
-    jre xbfd
+    jre .xbfd
     dcrw [$ffed]
-    jre xbfa
+    jre .xbfa
     ldaw [$ffec]
     adi a, $04
     staw [$ffec]
     dcrw [$ffef]
-    jre xbf7
+    jre .xbf7
     ldaw [$ffec]
     sui a, $08
     mov e, a
     mviw [$ffeb], $03
-xc41:
+.xc41:
     mviw [$ffec], $03
-xc44:
+.xc44:
     lxi hl, $ffea
     mviw [$ffed], $01
     bit 0, [$fff0]
     adi e, $04
-xc4f:
+.xc4f:
     ldax [de]
     mov c, a
     mviw [$ffee], $01
-xc54:
+.xc54:
     mvi b, $03
-xc56:
+.xc56:
     ldax [hl]
     bit 0, [$fff0]
-    jr xc5d
+    jr .xc5d
     shcl
-    jr xc5f
-xc5d:
+    jr .xc5f
+.xc5d:
     shcr
-xc5f:
+.xc5f:
     ral
     stax [hl-]
     dcr b
-    jr xc56
+    jr .xc56
     adi l, $04
     dcrw [$ffee]
-    jr xc54
+    jr .xc54
     adi e, $04
     bit 0, [$fff0]
     sui e, $08
     dcrw [$ffed]
-    jre xc4f
+    jre .xc4f
     bit 0, [$fff0]
     adi e, $0c
     mvi b, $01
-xc7d:
+.xc7d:
     sui e, $04
     ldax [hl-]
     ani a, $0f
@@ -1109,13 +1118,13 @@ xc7d:
     add a, c
     stax [de]
     dcr b
-    jr xc7d
+    jr .xc7d
     adi e, $01
     dcrw [$ffec]
-    jre xc44
+    jre .xc44
     adi e, $04
     dcrw [$ffeb]
-    jre xc41
+    jre .xc41
     pop hl
     pop bc
     nei e, $00
@@ -1156,12 +1165,12 @@ xcc4:
 calt0cce:
     push bc
     mvi c, $1f
-xcd2:
+.xcd2:
     ldax [de]
     xri a, $ff
     stax [de+]
     dcr c
-    jr xcd2
+    jr .xcd2
     pop bc
     ret
 
@@ -1178,17 +1187,17 @@ xcdb:
     mvi c, $0f
     block
     mvi b, $03
-xcee:
+.xcee:
     mvi a, $00
     mvi c, $03
-xcf2:
+.xcf2:
     rrd
     adi l, $04
     dcr c
-    jr xcf2
+    jr .xcf2
     sui l, $0f
     dcr b
-    jr xcee
+    jr .xcee
     pop hl
     pop bc
     ret
@@ -1199,6 +1208,7 @@ xd03:
     calf xd0c
     pop bc
     ret
+
 xd0c:
     mvi c, $01
     block
@@ -1225,22 +1235,22 @@ xd0c:
 
 calt0d2c:
     oni h, $80
-    jr xd3c
+    jr .xd3c
     calt $00b4
     oni d, $80
-    jr xd45
+    jr .xd45
     offi h, $80
-    jr xd45
-xd39:
+    jr .xd45
+.xd39:
     stc
     ret
-xd3c:
+.xd3c:
     calt $00b4
     offi d, $80
-    jr xd45
+    jr .xd45
     offi h, $80
-    jr xd39
-xd45:
+    jr .xd39
+.xd45:
     clc
     ret
 
@@ -1253,22 +1263,22 @@ calt0d48:
 
 calt0d4f:
     oni h, $80
-    jr xd5f
+    jr .xd5f
     calt $00b8
     offi d, $80
-    jr xd68
+    jr .xd68
     offi h, $80
-    jr xd68
-xd5c:
+    jr .xd68
+.xd5c:
     stc
     ret
-xd5f:
+.xd5f:
     calt $00b8
     oni d, $80
-    jr xd68
+    jr .xd68
     offi h, $80
-    jr xd5c
-xd68:
+    jr .xd5c
+.xd68:
     clc
     ret
 
@@ -1293,10 +1303,10 @@ calt0d72:
 xd83:
     mviw [$ffeb], $00
     oni d, $80
-    jr xd8e
+    jr .xd8e
     calt $00b0
     mviw [$ffeb], $81
-xd8e:
+.xd8e:
     oni h, $80
     ret
     calt $00ae
@@ -1310,26 +1320,26 @@ calt0d96:
     mviw [$ffea], $00
     clc
     mvi b, $10
-xda6:
+.xda6:
     lxi hl, $ffea
     mvi c, $03
-xdab:
+.xdab:
     ldax [hl]
     rar
     stax [hl-]
     dcr c
-    jr xdab
+    jr .xdab
     skc
-    jr xdc0
+    jr .xdc0
     ldaw [$ffe9]
     add a, e
     staw [$ffe9]
     ldaw [$ffea]
     adc a, d
     staw [$ffea]
-xdc0:
+.xdc0:
     dcr b
-    jr xda6
+    jr .xda6
     lhld [$ffe7]
     clc
     ldaw [$ffe9]
@@ -1354,7 +1364,7 @@ calt0de0:
     mviw [$ffe9], $00
     mviw [$ffea], $00
     mvi b, $0f
-xdee:
+.xdee:
     mvi c, $03
     calf xe24
     ldaw [$ffe9]
@@ -1364,39 +1374,39 @@ xdee:
     sbb a, d
     mov h, a
     skc
-    jr xe02
+    jr .xe02
     clc
-    jr xe08
-xe02:
+    jr .xe08
+.xe02:
     shld [$ffe9]
     stc
-xe08:
+.xe08:
     dcr b
-    jr xdee
+    jr .xdee
     mvi c, $01
     calf xe24
     mov a, e
     ora a, d
     skz
-    jr xe17
+    jr .xe17
     stc
-    jr xe1d
-xe17:
+    jr .xe1d
+.xe17:
     clc
     lded [$ffe9]
-xe1d:
+.xe1d:
     lhld [$ffe7]
     pop bc
     ret
 
 xe24:
     lxi hl, $ffe7
-xe27:
+.xe27:
     ldax [hl]
     ral
     stax [hl+]
     dcr c
-    jr xe27
+    jr .xe27
     ret
 
 calt0e2e:
@@ -1410,49 +1420,51 @@ calt0e31:
     calt $00ae
     mvi c, $80
     jr xe3d
+
 xe3b:
     mvi c, $00
+
 xe3d:
     sded [$ffeb]
     mvi b, $04
-xe43:
+.xe43:
     lxi de, $000a
     calt $00c0
     push de
     dcr b
-    jr xe43
+    jr .xe43
     lded [$ffeb]
     mvi a, $20
     stax [de+]
     mvi b, $04
-xe54:
+.xe54:
     pop va
     offi c, $01
-    jr xe76
+    jr .xe76
     oni a, $ff
-    jr xe6a
+    jr .xe6a
     oni c, $80
-    jr xe73
+    jr .xe73
     dcx de
     push va
     mvi a, $2d
     stax [de+]
     pop va
-    jr xe73
-xe6a:
+    jr .xe73
+.xe6a:
     mvi a, $20
     eqi b, $00
-    jr xe78
+    jr .xe78
     stc
-    jr xe78
-xe73:
+    jr .xe78
+.xe73:
     ori c, $01
-xe76:
+.xe76:
     adi a, $30
-xe78:
+.xe78:
     stax [de+]
     dcr b
-    jre xe54
+    jre .xe54
     pop bc
     mvi v, $ff
     ret
@@ -1461,18 +1473,18 @@ calt0e81:
     mvi c, $00
     clc
     mvi b, $08
-xe87:
+.xe87:
     skc
-    jr xe8d
+    jr .xe8d
     mov a, h
     add c, a
-xe8d:
+.xe8d:
     rcr
     mov a, l
     rar
     mov l, a
     dcr b
-    jr xe87
+    jr .xe87
     mov a, c
     mov h, a
     ret
@@ -1480,22 +1492,22 @@ xe8d:
 calt0e98:
     mvi c, $00
     mvi b, $07
-xe9c:
+.xe9c:
     mov a, h
     ral
     mov h, a
     rcl
     mov a, l
     lta c, a
-    jr xea9
+    jr .xea9
     clc
-    jr xead
-xea9:
+    jr .xead
+.xea9:
     sub c, a
     stc
-xead:
+.xead:
     dcr b
-    jr xe9c
+    jr .xe9c
     mov a, h
     ral
     mov h, a
@@ -1513,7 +1525,7 @@ xeb6:
 xebe:
     push bc
     mviw [$ffeb], $07
-xec3:
+.xec3:
     calf xed7
     ldaw [$ffe9]
     staw [$ffe7]
@@ -1522,7 +1534,7 @@ xec3:
     calf xed7
     calf xf2d
     dcrw [$ffeb]
-    jr xec3
+    jr .xec3
     pop bc
     ret
 
@@ -1531,40 +1543,40 @@ xed7:
     mviw [$ffea], $00
     ldax [hl]
     eqi a, $ff
-    jr xee7
+    jr .xee7
     staw [$ffe9]
     staw [$ffea]
     inx hl
     ret
-xee7:
+.xee7:
     calt $0088
     mov c, a
-xee9:
+.xee9:
     dcr c
-    jr xeec
-    jr xef1
-xeec:
+    jr .xeec
+    jr .xef1
+.xeec:
     stc
     calf xf55
-    jr xee9
-xef1:
+    jr .xee9
+.xef1:
     ldax [hl+]
     ani a, $0f
     mov c, a
-xef5:
+.xef5:
     dcr c
-    jr xef8
+    jr .xef8
     ret
-xef8:
+.xef8:
     clc
     calf xf55
-    jr xef5
+    jr .xef5
     ret
 
 xefe:
     push bc
     mviw [$ffeb], $07
-xf03:
+.xf03:
     mvi a, $00
     staw [$ffe7]
     staw [$ffe8]
@@ -1573,37 +1585,37 @@ xf03:
     ldax [hl]
     calt $0088
     mov c, a
-xf10:
+.xf10:
     dcr c
-    jr xf13
-    jr xf18
-xf13:
+    jr .xf13
+    jr .xf18
+.xf13:
     stc
     calf xf48
-    jr xf10
-xf18:
+    jr .xf10
+.xf18:
     ldax [hl+]
     ani a, $0f
     mov c, a
-xf1c:
+.xf1c:
     dcr c
-    jr xf1f
-    jr xf24
-xf1f:
+    jr .xf1f
+    jr .xf24
+.xf1f:
     stc
     calf xf55
-    jr xf1c
-xf24:
+    jr .xf1c
+.xf24:
     calf xf2d
     dcrw [$ffeb]
-    jre xf03
+    jre .xf03
     pop bc
     ret
 
 xf2d:
     push hl
     mviw [$ffec], $03
-xf32:
+.xf32:
     lxi hl, $ffe7
     rld
     inx hl
@@ -1615,7 +1627,7 @@ xf32:
     rld
     stax [de+]
     dcrw [$ffec]
-    jr xf32
+    jr .xf32
     pop hl
     ret
 
@@ -1654,11 +1666,11 @@ calt0f6b:
 xf74:
     push bc
     mviw [$ffe7], $07
-xf79:
+.xf79:
     ldax [hl+]
     mov c, a
     mvi b, $03
-xf7d:
+.xf7d:
     mvi a, $00
     shcl
     sknc
@@ -1668,9 +1680,9 @@ xf7d:
     ori a, $33
     stax [de+]
     dcr b
-    jr xf7d
+    jr .xf7d
     dcrw [$ffe7]
-    jr xf79
+    jr .xf79
     pop bc
     ret
 
@@ -1704,59 +1716,59 @@ xfa9:
 
 xfb0:
     mvi a, $28
-xfb2:
+.xfb2:
     mvix [hl], $02
-xfb4:
+.xfb4:
     skit f1
-    jr xfb4
+    jr .xfb4
     mvix [hl], $80
-xfb9:
+.xfb9:
     skit f1
-    jr xfb9
+    jr .xfb9
     mvix [hl], $35
-xfbe:
+.xfbe:
     skit f1
-    jr xfbe
+    jr .xfbe
     mvix [hl], $15
-xfc3:
+.xfc3:
     skit f2
-    jr xfc3
+    jr .xfc3
     dcr a
     offi a, $03
-    jr xfc3
+    jr .xfc3
     mvix [hl], $02
-xfcc:
+.xfcc:
     skit f1
-    jr xfcc
+    jr .xfcc
     mvix [hl], $80
-xfd1:
+.xfd1:
     skit f1
-    jr xfd1
+    jr .xfd1
     mvix [hl], $4f
-xfd6:
+.xfd6:
     skit f1
-    jr xfd6
+    jr .xfd6
     mvix [hl], $15
-xfdb:
+.xfdb:
     skit f2
-    jr xfdb
+    jr .xfdb
     dcr a
     nei a, $00
-    jr xfe7
+    jr .xfe7
     offi a, $03
-    jr xfdb
-    jre xfb2
-xfe7:
+    jr .xfdb
+    jre .xfb2
+.xfe7:
     mvix [hl], $00
-xfe9:
+.xfe9:
     oni pc, $01
-    jr xfe9
-xfed:
+    jr .xfe9
+.xfed:
     skit f2
-    jr xfed
-xff0:
+    jr .xfed
+.xff0:
     skit f2
-    jr xff0
+    jr .xff0
     ret
 
 xff4:
