@@ -81,7 +81,7 @@ reset3:
     mov pa, a
     mov mb, a
     mvi a, $00
-    lxi hl, $3400
+    lxi hl, DISP.ADDR
     stax [hl+]
     stax [hl+]
     stax [hl+]
@@ -108,15 +108,15 @@ reset3:
     db $ff
 
 calt:
-    dw calt0080  ; CALT0080
-    dw calt0082  ; CALT0082
+    dw vblnext   ; VBLNEXT
+    dw vblout    ; VBLOUT
     dw randint   ; RANDINT
     dw sl4a      ; SL4A
     dw sr4a      ; SR4A
     dw calt008a  ; CALT008A
     dw scrclr    ; SCRCLR
     dw objclr    ; OBJCLR
-    dw gfxclr    ; GFXCLR
+    dw tileclr   ; TILECLR
     dw calt0092  ; CALT0092
     dw calt0094  ; CALT0094
     dw calt0096  ; CALT0096
@@ -132,7 +132,7 @@ calt:
     dw abshl     ; ABSHL
     dw absde     ; ABSDE
     dw neghl     ; NEGHL
-    dw ngede     ; NEGDE
+    dw negde     ; NEGDE
     dw calt00b2  ; CALT00B2
     dw calt00b4  ; CALT00B4
     dw calt00b6  ; CALT00B6
@@ -180,7 +180,7 @@ absde:
     oni d, $80
     ret
 
-ngede:
+negde:
     xri e, $ff
     xri d, $ff
     inx de
@@ -209,14 +209,15 @@ x200:
     #d tiles($incbin("out/font-bios.img.bin"))
 
 main:
-    mov a, [$8000]
-    nei a, "H"
-    jmp $8001
-    lxi de, $3400
-    mvix [de], $3a
+    mov a, [CART.HEADER]
+    nei a, CART.MAGIC
+    jmp CART.MAIN
+
+    lxi de, DISP.ADDR
+    mvix [de], DISP.GFXOFF | DISP.HIRES | DISP.OBJON | DISP.OBJLG | DISP.ATBON
     calt SCRCLR
     calt OBJCLR
-    calt GFXCLR
+    calt TILECLR
     lxi hl, x814
     lxi bc, $0002
     mviw [$ffef], $0a
@@ -265,8 +266,8 @@ main:
     lxi hl, $3038
     mvi c, $05
     calf calf082a
-    mvi a, $32
-    mov [$3400], a
+    mvi a, DISP.GFXOFF | DISP.HIRES | DISP.OBJON | DISP.OBJLG
+    mov [DISP.ADDR], a
     lxi de, $3000
     mvi c, $40
 .x767:
@@ -283,16 +284,16 @@ main:
     dcr c
     jr .x767
     lxi hl, x7f4
-    lxi de, $2000
+    lxi de, TILE.BEGIN
     calt GFXCOPY
-.x77e:
+.reset_bg:
     mvi b, $00
-.x780:
-    mov [$3401], b
+.next_bg:
+    mov [BGPAL.ADDR], b
     mviw [$fff0], $32
 .x787:
-    calt CALT0080
-    lxi de, $3200
+    calt VBLNEXT
+    lxi de, OBJ.BEGIN
     mvi c, $40
 .x78d:
     push de
@@ -340,8 +341,8 @@ main:
     inx de
     dcr c
     jr .x7b5
-    calt CALT0080
-    calt CALT0080
+    calt VBLNEXT
+    calt VBLNEXT
     neiw [$ffd7], $ff
     jr .x7de
     mviw [$ffd7], $ff
@@ -354,8 +355,8 @@ main:
     jre .x787
     inr b
     eqi b, $10
-    jre .x780
-    jre .x77e
+    jre .next_bg
+    jre .reset_bg
 
 x7ea:
     db $00, $02, $02, $02, $00, $fe, $fe, $fe, $00, $02
@@ -652,17 +653,17 @@ jmp0951:
     staw [$ffdf]
     jre .x984
 
-calt0080:
+vblnext:
     offi mk, $20
-    jr calt0080
+    jr vblnext
 .x9f8:
     oni mk, $20
     jr .x9f8
     ret
 
-calt0082:
+vblout:
     offi mk, $20
-    jr calt0082
+    jr vblout
     ret
 
 randint:
@@ -681,10 +682,10 @@ randint:
     ret
 
 scrclr:
-    lxi hl, $3000
-    lxi de, $3001
+    lxi hl, SCR.BEGIN
+    lxi de, SCR.BEGIN + 1
 
-jmp0a21:
+clr256:
     mvix [hl], $00
     mvi c, $fe
     block
@@ -692,10 +693,10 @@ jmp0a21:
     ret
 
 objclr:
-    calt CALT0080
-    lxi hl, $3200
-    lxi de, $3201
-    jr jmp0a21
+    calt VBLNEXT
+    lxi hl, OBJ.BEGIN
+    lxi de, OBJ.BEGIN + 1
+    jr clr256
 
 calt0092:
     lxi hl, $30fb
@@ -714,15 +715,15 @@ calt0092:
     jr .xa35
     ret
 
-gfxclr:
-    lxi hl, $2000
-    lxi de, $2001
-    lxi bc, $0ffe
+tileclr:
+    lxi hl, TILE.BEGIN
+    lxi de, TILE.BEGIN + 1
+    lxi bc, TILE.SIZE - 2
     mvix [hl], $00
-.xa55:
+.next:
     block
     dcr b
-    jr .xa55
+    jr .next
     ret
 
 objtext:
