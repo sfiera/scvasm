@@ -110,7 +110,7 @@ reset3:
 calt:
     dw calt0080  ; CALT0080
     dw calt0082  ; CALT0082
-    dw calt0084  ; CALT0084
+    dw randint   ; RANDINT
     dw calt0086  ; CALT0086
     dw calt0088  ; CALT0088
     dw calt008a  ; CALT008A
@@ -129,10 +129,10 @@ calt:
     dw calt00a4  ; CALT00A4
     dw calt00a6  ; CALT00A6
     dw calt00a8  ; CALT00A8
-    dw calt00aa  ; CALT00AA
-    dw calt00ac  ; CALT00AC
-    dw calt00ae  ; CALT00AE
-    dw calt00b0  ; CALT00B0
+    dw abshl     ; ABSHL
+    dw absde     ; ABSDE
+    dw neghl     ; NEGHL
+    dw ngede     ; NEGDE
     dw calt00b2  ; CALT00B2
     dw calt00b4  ; CALT00B4
     dw calt00b6  ; CALT00B6
@@ -166,21 +166,21 @@ caltb:
     dw calt00e2  ; CALT00E2
     dw calt00e4  ; CALT00E4
 
-calt00aa:
+abshl:
     oni h, $80
     ret
 
-calt00ae:
+neghl:
     xri l, $ff
     xri h, $ff
     inx hl
     ret
 
-calt00ac:
+absde:
     oni d, $80
     ret
 
-calt00b0:
+ngede:
     xri e, $ff
     xri d, $ff
     inx de
@@ -253,7 +253,7 @@ main:
     lxi de, $3200
     mvi c, $81
 .x746:
-    calt CALT0084
+    calt RANDINT
     ani a, $fe
     stax [de+]
     inx de
@@ -270,10 +270,10 @@ main:
     lxi de, $3000
     mvi c, $40
 .x767:
-    calt CALT0084
+    calt RANDINT
     ani a, $07
     stax [de+]
-    calt CALT0084
+    calt RANDINT
     oni a, $01
     mvi a, $01
     mvi a, $ff
@@ -319,7 +319,7 @@ main:
     lxi de, $3000
     mvi c, $40
 .x7b5:
-    calt CALT0084
+    calt RANDINT
     lti a, $0d
     jr .x7bf
     ldax [de+]
@@ -328,7 +328,7 @@ main:
     stax [de]
 .x7bf:
     inx de
-    calt CALT0084
+    calt RANDINT
     lti a, $04
     jr .x7c9
     mvi a, $00
@@ -665,7 +665,7 @@ calt0082:
     jr calt0082
     ret
 
-calt0084:
+randint:
     inrw [$ffe4]
     nop
     addw [$ffe4]
@@ -1296,21 +1296,21 @@ calt00ba:
     offi h, $80
     stc
     offiw [$ffeb], $01
-    calt CALT00AE
+    calt NEGHL
     offiw [$ffeb], $80
-    calt CALT00B0
+    calt NEGDE
     ret
 
 calf0d83:
     mviw [$ffeb], $00
     oni d, $80
     jr .xd8e
-    calt CALT00B0
+    calt NEGDE
     mviw [$ffeb], $81
 .xd8e:
     oni h, $80
     ret
-    calt CALT00AE
+    calt NEGHL
     inrw [$ffeb]
     ret
 
@@ -1354,9 +1354,9 @@ calt00be:
     calf calf0d83
     calt CALT00C0
     offiw [$ffeb], $01
-    calt CALT00AE
+    calt NEGHL
     offiw [$ffeb], $80
-    calt CALT00B0
+    calt NEGDE
     ret
 
 calt00c0:
@@ -1418,7 +1418,7 @@ calt00c6:
     push bc
     oni h, $80
     jr jmp0e3b
-    calt CALT00AE
+    calt NEGHL
     mvi c, $80
     jr jmp0e3d
 
