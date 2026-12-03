@@ -22,19 +22,24 @@
 
 #fn tiles(data) => reduce(data, 32, "", row_pair_reducer)
 
+#fn pad_to(addr) => {
+    $assert($ < addr)
+    (-1)`(8 * (addr - $))
+}
+
 reset:
     di
     jr reset2
-    db $ff
 
+    #d pad_to($0004)
 int0:
     jmp $fff1
-    db $ff
 
+    #d pad_to($0008)
 intt:
     jmp $fff4
-    db $ff, $ff, $ff, $ff, $ff
 
+    #d pad_to($0010)
 int1:
     jmp $fff7
 
@@ -47,8 +52,8 @@ reset2:
     jr .x016
     mvi v, $ff
     jre reset3
-    db $ff, $ff
 
+    #d pad_to($0020)
 int2:
     jmp $fffa
 
@@ -68,8 +73,7 @@ int_handlers:
     reti
 .end:
 
-    db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-
+    #d pad_to($0040)
 ints:
     jmp $fffd
 
@@ -105,8 +109,8 @@ reset3:
     staw [$ffda]
     ei
     jmp main
-    db $ff
 
+    #d pad_to($0080)
 calt:
     dw vblnext   ; VBLNEXT
     dw vblout    ; VBLOUT
@@ -186,8 +190,7 @@ negde:
     inx de
     ret
 
-    db $ff, $ff
-
+    #d pad_to($0100)
 x100: db $24, $9c, $6c, $d4, $c2, $12, $d3, $ff, $47, $d1, $85, $17, $96, $d9, $21, $4c  ; $.l.....G.....!L
 x110: db $be, $2b, $da, $86, $27, $2a, $df, $39, $a0, $13, $4d, $59, $09, $94, $c8, $c0  ; .+..'*.9..MY....
 x120: db $8a, $cc, $90, $ed, $f8, $a9, $10, $c3, $0c, $b7, $c4, $f1, $a1, $32, $3b, $20  ; .............2;
@@ -1773,5 +1776,4 @@ calf0fb0:
     jr .xff0
     ret
 
-xff4:
-    db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
+    #d pad_to($1000)
