@@ -111,12 +111,12 @@ calt:
     dw calt0080  ; CALT0080
     dw calt0082  ; CALT0082
     dw randint   ; RANDINT
-    dw calt0086  ; CALT0086
-    dw calt0088  ; CALT0088
+    dw sl4a      ; SL4A
+    dw sr4a      ; SR4A
     dw calt008a  ; CALT008A
-    dw calt008c  ; CALT008C
-    dw calt008e  ; CALT008E
-    dw calt0090  ; CALT0090
+    dw scrclr    ; SCRCLR
+    dw objclr    ; OBJCLR
+    dw gfxclr    ; GFXCLR
     dw calt0092  ; CALT0092
     dw calt0094  ; CALT0094
     dw calt0096  ; CALT0096
@@ -128,7 +128,7 @@ calt:
     dw calt00a2  ; CALT00A2
     dw calt00a4  ; CALT00A4
     dw calt00a6  ; CALT00A6
-    dw calt00a8  ; CALT00A8
+    dw objtext   ; GFXTEXT
     dw abshl     ; ABSHL
     dw absde     ; ABSDE
     dw neghl     ; NEGHL
@@ -155,7 +155,7 @@ calt0094:
     jb
 
 caltb:
-    dw calt00d2  ; CALT00D2
+    dw gfxcopy   ; GFXCOPY
     dw calt00d4  ; CALT00D4
     dw calt00d6  ; CALT00D6
     dw calt00d8  ; CALT00D8
@@ -214,18 +214,18 @@ main:
     jmp $8001
     lxi de, $3400
     mvix [de], $3a
-    calt CALT008C
-    calt CALT008E
-    calt CALT0090
+    calt SCRCLR
+    calt OBJCLR
+    calt GFXCLR
     lxi hl, x814
     lxi bc, $0002
     mviw [$ffef], $0a
 .x71a:
     ldax [hl+]
-    calt CALT00A8
+    calt GFXTEXT
     inr b
     ldax [hl+]
-    calt CALT00A8
+    calt GFXTEXT
     inr c
     inr c
     dcr b
@@ -284,7 +284,7 @@ main:
     jr .x767
     lxi hl, x7f4
     lxi de, $2000
-    calt CALT00D2
+    calt GFXCOPY
 .x77e:
     mvi b, $00
 .x780:
@@ -438,7 +438,7 @@ jmp083a:
 
 .x88d:
     mov a, pb
-    calt CALT0088
+    calt SR4A
     ori a, $f3
     anaw [$ffd6]
     staw [$ffd3]
@@ -467,7 +467,7 @@ jmp083a:
 .x8bb:
     ori mk, $02
     mov a, pb
-    calt CALT0088
+    calt SR4A
     ori a, $f3
     anaw [$ffd6]
     staw [$ffd2]
@@ -680,7 +680,7 @@ randint:
     ldax [hl]
     ret
 
-calt008c:
+scrclr:
     lxi hl, $3000
     lxi de, $3001
 
@@ -691,7 +691,7 @@ jmp0a21:
     block
     ret
 
-calt008e:
+objclr:
     calt CALT0080
     lxi hl, $3200
     lxi de, $3201
@@ -714,7 +714,7 @@ calt0092:
     jr .xa35
     ret
 
-calt0090:
+gfxclr:
     lxi hl, $2000
     lxi de, $2001
     lxi bc, $0ffe
@@ -725,7 +725,7 @@ calt0090:
     jr .xa55
     ret
 
-calt00a8:
+objtext:
     push hl
     push de
     push bc
@@ -735,7 +735,7 @@ calt00a8:
     mov d, a
     adi d, $20
     mov a, c
-    calt CALT0086
+    calt SL4A
     mov e, a
     offi b, $01
     adi e, $02
@@ -758,11 +758,11 @@ calt00a8:
     mvi l, $00
     offi a, $10
     mvi l, $02
-    calt CALT0086
+    calt SL4A
     add l, a
     mov a, b
     mvi h, $02
-    calt CALT0088
+    calt SR4A
     shar
     add h, a
     mvi b, $03
@@ -1516,7 +1516,7 @@ calt00c4:
     mov l, a
     ret
 
-calt00d2:
+gfxcopy:
     push bc
     mvi c, $1f
     block
@@ -1550,7 +1550,7 @@ calf0ed7:
     inx hl
     ret
 .xee7:
-    calt CALT0088
+    calt SR4A
     mov c, a
 .xee9:
     dcr c
@@ -1584,7 +1584,7 @@ calt00d8:
     staw [$ffe9]
     staw [$ffea]
     ldax [hl]
-    calt CALT0088
+    calt SR4A
     mov c, a
 .xf10:
     dcr c
@@ -1621,7 +1621,7 @@ calf0f2d:
     rld
     inx hl
     rld
-    calt CALT0086
+    calt SL4A
     inx hl
     rld
     inx hl
@@ -1650,14 +1650,14 @@ calf0f55:
     staw [$ffea]
     ret
 
-calt0086:
+sl4a:
     shal
     shal
     shal
     shal
     ret
 
-calt0088:
+sr4a:
     shar
     shar
     shar
