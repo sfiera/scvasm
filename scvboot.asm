@@ -108,45 +108,45 @@ reset3:
     db $ff
 
 calt:
-    dw calt09f4  ; CALT0080
-    dw calt09fd  ; CALT0082
-    dw calt0a02  ; CALT0084
-    dw calt0f62  ; CALT0086
-    dw calt0f6b  ; CALT0088
-    dw calt0cce  ; CALT008A
-    dw calt0a1b  ; CALT008C
-    dw calt0a28  ; CALT008E
-    dw calt0a4a  ; CALT0090
-    dw calt0a30  ; CALT0092
-    dw calt00ca  ; CALT0094
-    dw calt0aaf  ; CALT0096
-    dw calt0ad9  ; CALT0098
-    dw calt0af4  ; CALT009A
-    dw calt0b46  ; CALT009C
-    dw calt0b19  ; CALT009E
-    dw calt0b6a  ; CALT00A0
-    dw calt0ba1  ; CALT00A2
-    dw calt0be3  ; CALT00A4
-    dw calt0be7  ; CALT00A6
-    dw calt0a59  ; CALT00A8
-    dw calt00e6  ; CALT00AA
-    dw calt00f2  ; CALT00AC
-    dw calt00ea  ; CALT00AE
-    dw calt00f6  ; CALT00B0
-    dw calt0d2c  ; CALT00B2
-    dw calt0d48  ; CALT00B4
-    dw calt0d4f  ; CALT00B6
-    dw calt0d6b  ; CALT00B8
-    dw calt0d72  ; CALT00BA
-    dw calt0d96  ; CALT00BC
-    dw calt0dd4  ; CALT00BE
-    dw calt0de0  ; CALT00C0
-    dw calt0e81  ; CALT00C2
-    dw calt0e98  ; CALT00C4
-    dw calt0e31  ; CALT00C6
-    dw calt0e2e  ; CALT00C8
+    dw calt0080  ; CALT0080
+    dw calt0082  ; CALT0082
+    dw calt0084  ; CALT0084
+    dw calt0086  ; CALT0086
+    dw calt0088  ; CALT0088
+    dw calt008a  ; CALT008A
+    dw calt008c  ; CALT008C
+    dw calt008e  ; CALT008E
+    dw calt0090  ; CALT0090
+    dw calt0092  ; CALT0092
+    dw calt0094  ; CALT0094
+    dw calt0096  ; CALT0096
+    dw calt0098  ; CALT0098
+    dw calt009a  ; CALT009A
+    dw calt009c  ; CALT009C
+    dw calt009e  ; CALT009E
+    dw calt00a0  ; CALT00A0
+    dw calt00a2  ; CALT00A2
+    dw calt00a4  ; CALT00A4
+    dw calt00a6  ; CALT00A6
+    dw calt00a8  ; CALT00A8
+    dw calt00aa  ; CALT00AA
+    dw calt00ac  ; CALT00AC
+    dw calt00ae  ; CALT00AE
+    dw calt00b0  ; CALT00B0
+    dw calt00b2  ; CALT00B2
+    dw calt00b4  ; CALT00B4
+    dw calt00b6  ; CALT00B6
+    dw calt00b8  ; CALT00B8
+    dw calt00ba  ; CALT00BA
+    dw calt00bc  ; CALT00BC
+    dw calt00be  ; CALT00BE
+    dw calt00c0  ; CALT00C0
+    dw calt00c2  ; CALT00C2
+    dw calt00c4  ; CALT00C4
+    dw calt00c6  ; CALT00C6
+    dw calt00c8  ; CALT00C8
 
-calt00ca:
+calt0094:
     ldax [hl+]
     lti a, $0a
     rets
@@ -155,32 +155,32 @@ calt00ca:
     jb
 
 caltb:
-    dw calt0eb6  ; CALT00D2
-    dw calt0ebe  ; CALT00D4
-    dw calt0f94  ; CALT00D6
-    dw calt0efe  ; CALT00D8
-    dw calt0f9b  ; CALT00DA
-    dw calt0fa2  ; CALT00DC
-    dw calt0fa9  ; CALT00DE
-    dw calt0f74  ; CALT00E0
-    dw calt0d03  ; CALT00E2
-    dw calt0cdb  ; CALT00E4
+    dw calt00d2  ; CALT00D2
+    dw calt00d4  ; CALT00D4
+    dw calt00d6  ; CALT00D6
+    dw calt00d8  ; CALT00D8
+    dw calt00da  ; CALT00DA
+    dw calt00dc  ; CALT00DC
+    dw calt00de  ; CALT00DE
+    dw calt00e0  ; CALT00E0
+    dw calt00e2  ; CALT00E2
+    dw calt00e4  ; CALT00E4
 
-calt00e6:
+calt00aa:
     oni h, $80
     ret
 
-calt00ea:
+calt00ae:
     xri l, $ff
     xri h, $ff
     inx hl
     ret
 
-calt00f2:
+calt00ac:
     oni d, $80
     ret
 
-calt00f6:
+calt00b0:
     xri e, $ff
     xri d, $ff
     inx de
@@ -652,20 +652,20 @@ jmp0951:
     staw [$ffdf]
     jre .x984
 
-calt09f4:
+calt0080:
     offi mk, $20
-    jr calt09f4
+    jr calt0080
 .x9f8:
     oni mk, $20
     jr .x9f8
     ret
 
-calt09fd:
+calt0082:
     offi mk, $20
-    jr calt09fd
+    jr calt0082
     ret
 
-calt0a02:
+calt0084:
     inrw [$ffe4]
     nop
     addw [$ffe4]
@@ -680,7 +680,7 @@ calt0a02:
     ldax [hl]
     ret
 
-calt0a1b:
+calt008c:
     lxi hl, $3000
     lxi de, $3001
 
@@ -691,13 +691,13 @@ jmp0a21:
     block
     ret
 
-calt0a28:
+calt008e:
     calt CALT0080
     lxi hl, $3200
     lxi de, $3201
     jr jmp0a21
 
-calt0a30:
+calt0092:
     lxi hl, $30fb
     mvi b, $0f
 .xa35:
@@ -714,7 +714,7 @@ calt0a30:
     jr .xa35
     ret
 
-calt0a4a:
+calt0090:
     lxi hl, $2000
     lxi de, $2001
     lxi bc, $0ffe
@@ -725,7 +725,7 @@ calt0a4a:
     jr .xa55
     ret
 
-calt0a59:
+calt00a8:
     push hl
     push de
     push bc
@@ -780,7 +780,7 @@ calt0a59:
     pop hl
     ret
 
-calt0aaf:
+calt0096:
     push bc
     push hl
     mov a, d
@@ -811,7 +811,7 @@ calt0aaf:
     aci d, $00
     jre jmp0b14
 
-calt0ad9:
+calt0098:
     push bc
     push hl
     mov a, d
@@ -832,7 +832,7 @@ calt0ad9:
     jr .xae3
     jr jmp0b0e
 
-calt0af4:
+calt009a:
     push bc
     push hl
     mov a, d
@@ -861,7 +861,7 @@ jmp0b14:
     pop bc
     ret
 
-calt0b19:
+calt009e:
     push bc
     push hl
     adi e, $1f
@@ -891,7 +891,7 @@ calt0b19:
     aci d, $00
     jre jmp0b14
 
-calt0b46:
+calt009c:
     push bc
     push hl
     mvi b, $07
@@ -918,7 +918,7 @@ calt0b46:
     jr .xb4c
     jre jmp0b14
 
-calt0b6a:
+calt00a0:
     push bc
     push hl
     mov a, d
@@ -957,7 +957,7 @@ calt0b6a:
     aci d, $00
     jre jmp0b14
 
-calt0ba1:
+calt00a2:
     push bc
     push hl
     mov a, d
@@ -1012,11 +1012,11 @@ calt0ba1:
     sui e, $02
     jre jmp0b0e
 
-calt0be3:
+calt00a4:
     oriw [$fff0], $01
     jr jmp0bea
 
-calt0be7:
+calt00a6:
     aniw [$fff0], $fe
 
 jmp0bea:
@@ -1163,7 +1163,7 @@ calf0cc4:
     mov c, a
     rets
 
-calt0cce:
+calt008a:
     push bc
     mvi c, $1f
 .xcd2:
@@ -1175,7 +1175,7 @@ calt0cce:
     pop bc
     ret
 
-calt0cdb:
+calt00e4:
     push bc
     mvi b, $03
     calf calf0d0c
@@ -1203,7 +1203,7 @@ calt0cdb:
     pop bc
     ret
 
-calt0d03:
+calt00e2:
     push bc
     mvi b, $07
     calf calf0d0c
@@ -1234,7 +1234,7 @@ calf0d0c:
     jr calf0d0c
     ret
 
-calt0d2c:
+calt00b2:
     oni h, $80
     jr .xd3c
     calt CALT00B4
@@ -1255,14 +1255,14 @@ calt0d2c:
     clc
     ret
 
-calt0d48:
+calt00b4:
     mov a, e
     add l, a
     mov a, d
     adc h, a
     ret
 
-calt0d4f:
+calt00b6:
     oni h, $80
     jr .xd5f
     calt CALT00B8
@@ -1283,14 +1283,14 @@ calt0d4f:
     clc
     ret
 
-calt0d6b:
+calt00b8:
     mov a, e
     sub l, a
     mov a, d
     sbb h, a
     ret
 
-calt0d72:
+calt00ba:
     calf calf0d83
     calt CALT00BC
     offi h, $80
@@ -1314,7 +1314,7 @@ calf0d83:
     inrw [$ffeb]
     ret
 
-calt0d96:
+calt00bc:
     push bc
     shld [$ffe7]
     mviw [$ffe9], $00
@@ -1350,7 +1350,7 @@ calt0d96:
     pop bc
     ret
 
-calt0dd4:
+calt00be:
     calf calf0d83
     calt CALT00C0
     offiw [$ffeb], $01
@@ -1359,7 +1359,7 @@ calt0dd4:
     calt CALT00B0
     ret
 
-calt0de0:
+calt00c0:
     push bc
     shld [$ffe7]
     mviw [$ffe9], $00
@@ -1410,11 +1410,11 @@ calf0e24:
     jr .xe27
     ret
 
-calt0e2e:
+calt00c8:
     push bc
     jr jmp0e3b
 
-calt0e31:
+calt00c6:
     push bc
     oni h, $80
     jr jmp0e3b
@@ -1470,7 +1470,7 @@ jmp0e3d:
     mvi v, $ff
     ret
 
-calt0e81:
+calt00c2:
     mvi c, $00
     clc
     mvi b, $08
@@ -1490,7 +1490,7 @@ calt0e81:
     mov h, a
     ret
 
-calt0e98:
+calt00c4:
     mvi c, $00
     mvi b, $07
 .xe9c:
@@ -1516,14 +1516,14 @@ calt0e98:
     mov l, a
     ret
 
-calt0eb6:
+calt00d2:
     push bc
     mvi c, $1f
     block
     pop bc
     ret
 
-calt0ebe:
+calt00d4:
     push bc
     mviw [$ffeb], $07
 .xec3:
@@ -1574,7 +1574,7 @@ calf0ed7:
     jr .xef5
     ret
 
-calt0efe:
+calt00d8:
     push bc
     mviw [$ffeb], $07
 .xf03:
@@ -1650,21 +1650,21 @@ calf0f55:
     staw [$ffea]
     ret
 
-calt0f62:
+calt0086:
     shal
     shal
     shal
     shal
     ret
 
-calt0f6b:
+calt0088:
     shar
     shar
     shar
     shar
     ret
 
-calt0f74:
+calt00e0:
     push bc
     mviw [$ffe7], $07
 .xf79:
@@ -1687,28 +1687,28 @@ calt0f74:
     pop bc
     ret
 
-calt0f94:
+calt00d6:
     push de
     calt CALT00D4
     pop de
     calt CALT00A6
     ret
 
-calt0f9b:
+calt00da:
     push de
     calt CALT00D8
     pop de
     calt CALT0096
     ret
 
-calt0fa2:
+calt00dc:
     push de
     calt CALT00D8
     pop de
     calt CALT00A6
     ret
 
-calt0fa9:
+calt00de:
     push de
     calt CALT00D8
     pop de
