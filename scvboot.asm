@@ -217,7 +217,7 @@ main:
     jmp CART.MAIN
 
     lxi de, DISP.ADDR
-    mvix [de], DISP.GFXOFF | DISP.HIRES | DISP.OBJON | DISP.OBJLG | DISP.ATBON
+    mvix [de], DISP.GFXOFF | DISP.LORES | DISP.OBJON | DISP.OBJLG | DISP.ATBON
     calt SCRCLR
     calt OBJCLR
     calt TILECLR
@@ -269,7 +269,7 @@ main:
     lxi hl, $3038
     mvi c, $05
     calf calf082a
-    mvi a, DISP.GFXOFF | DISP.HIRES | DISP.OBJON | DISP.OBJLG
+    mvi a, DISP.GFXOFF | DISP.LORES | DISP.OBJON | DISP.OBJLG
     mov [DISP.ADDR], a
     lxi de, $3000
     mvi c, $40

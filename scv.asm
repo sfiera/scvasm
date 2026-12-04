@@ -64,6 +64,7 @@ CALT00E4  = $00E4
 }
 
 #const CART = struct {
+    BEGIN   = $8000
     HEADER  = $8000  ; Must be "H" (CART.MAGIC)
     MAIN    = $8001  ; Main procedure for cartridge
 
@@ -87,6 +88,9 @@ CALT00E4  = $00E4
     WIDTH   = 32
     HEIGHT  = 16
     COUNT   = 256  ; WIDTH * HEIGHT
+
+    ROW    = 32
+    COL    = 1
 }
 
 #const OBJ = struct {
@@ -115,8 +119,8 @@ CALT00E4  = $00E4
 
     GFXON     = %00000001  ; show graphics in background
     GFXOFF    = %00000000  ; background is text-only
-    HIRES     = %00000010  ; display background graphics as 4x4 (see BGPAL.FG)
-    LORES     = %00000000  ; display background graphics as 8x8 multi-color
+    LORES     = %00000010  ; display background graphics as 8x8 multi-color
+    HIRES     = %00000000  ; display background graphics as 4x4 (see BGPAL.FG)
     FGON      = %00000100  ; display foreground objects (64-127)
     FGOFF     = %00000000  ; no foreground objects
     ATBON     = %00001000  ; reference to ATB (from Enri, MAME ignores)
@@ -127,14 +131,14 @@ CALT00E4  = $00E4
     OBJSM     = %00000000  ; objects can be two-color, but only 16x16
 
     TXTRG     = %11000000  ; Text region mask
-    TXTRG_R   = %00000000  ; Display text right of TXTRG.X
-    TXTRG_L   = %01000000  ; Display text left of TXTRG.X
+    TXTRG_L   = %00000000  ; Display text left of TXTRG.X
+    TXTRG_R   = %01000000  ; Display text right of TXTRG.X
     TXTRG_U   = %00000000  ; Display text above TXTRG.Y
     TXTRG_D   = %10000000  ; Display text below TXTRG.Y
-    TXTRG_UR  = %00000000  ; Display text above right of TXTRG.{X,Y}
-    TXTRG_UL  = %01000000  ; Display text above left of TXTRG.{X,Y}
-    TXTRG_DR  = %10000000  ; Display text below right of TXTRG.{X,Y}
-    TXTRG_DL  = %11000000  ; Display text below left of TXTRG.{X,Y}
+    TXTRG_UL  = %00000000  ; Display text above left of TXTRG.{X,Y}
+    TXTRG_UR  = %01000000  ; Display text above right of TXTRG.{X,Y}
+    TXTRG_DL  = %10000000  ; Display text below left of TXTRG.{X,Y}
+    TXTRG_DR  = %11000000  ; Display text below right of TXTRG.{X,Y}
 }
 
 #const BGPAL = struct {
