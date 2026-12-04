@@ -159,7 +159,7 @@ calt0094:
     jb
 
 caltb:
-    dw gfxcopy   ; GFXCOPY
+    dw tilecopy  ; TILECOPY
     dw calt00d4  ; CALT00D4
     dw calt00d6  ; CALT00D6
     dw calt00d8  ; CALT00D8
@@ -288,7 +288,7 @@ main:
     jr .x767
     lxi hl, x7f4
     lxi de, TILE.BEGIN
-    calt GFXCOPY
+    calt TILECOPY
 .reset_bg:
     mvi b, $00
 .next_bg:
@@ -1520,7 +1520,7 @@ calt00c4:
     mov l, a
     ret
 
-gfxcopy:
+tilecopy:
     push bc
     mvi c, $1f
     block
