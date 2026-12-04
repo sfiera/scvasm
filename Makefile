@@ -2,7 +2,8 @@ ASM ?= customasm
 ASM_FLAGS ?= --color=off --legacy=off
 
 BIN = out/scvboot.bin \
-	  out/epochtv.bin
+	  out/epochtv.bin \
+	  out/texttest.bin
 OUT = $(BIN)
 
 .PHONY: compare
