@@ -113,7 +113,7 @@ reset3:
     #d pad_to($0080)
 calt:
     dw vblnext   ; VBLNEXT
-    dw vblout    ; VBLOUT
+    dw vblexit   ; VBLEXIT
     dw randint   ; RANDINT
     dw sl4a      ; SL4A
     dw sr4a      ; SR4A
@@ -664,9 +664,9 @@ vblnext:
     jr .x9f8
     ret
 
-vblout:
+vblexit:
     offi mk, $20
-    jr vblout
+    jr vblexit
     ret
 
 randint:

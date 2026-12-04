@@ -1,7 +1,7 @@
 #include "pd7801.asm"
 
 VBLNEXT   = $0080  ; wait until !vblank, then wait until vblank
-VBLOUT    = $0082  ; wait until !vblank
+VBLEXIT   = $0082  ; wait until !vblank
 RANDINT   = $0084
 SL4A      = $0086  ; a <- (a << 4)
 SR4A      = $0088  ; a <- (a >> 4)
