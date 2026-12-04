@@ -132,7 +132,7 @@ calt:
     dw calt00a2  ; CALT00A2
     dw calt00a4  ; CALT00A4
     dw calt00a6  ; CALT00A6
-    dw objtext   ; GFXTEXT
+    dw tiletext  ; TILETEXT
     dw abshl     ; ABSHL
     dw absde     ; ABSDE
     dw neghl     ; NEGHL
@@ -226,10 +226,10 @@ main:
     mviw [$ffef], $0a
 .x71a:
     ldax [hl+]
-    calt GFXTEXT
+    calt TILETEXT
     inr b
     ldax [hl+]
-    calt GFXTEXT
+    calt TILETEXT
     inr c
     inr c
     dcr b
@@ -729,7 +729,7 @@ tileclr:
     jr .next
     ret
 
-objtext:
+tiletext:
     push hl
     push de
     push bc
