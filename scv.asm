@@ -117,10 +117,10 @@ CALT00E4  = $00E4
 #const DISP = struct {
     ADDR      = $3400
 
-    GFXON     = %00000001  ; show graphics in background
-    GFXOFF    = %00000000  ; background is text-only
-    LORES     = %00000010  ; display background graphics as 8x8 multi-color
-    HIRES     = %00000000  ; display background graphics as 4x4 (see BGPAL.FG)
+    BMPON     = %00000001  ; show bitmap graphics in background
+    BMPOFF    = %00000000  ; background is text-only
+    LORES     = %00000010  ; bitmap graphics are 8x8 multi-color
+    HIRES     = %00000000  ; bitmap graphics are 4x4 colored per BGPAL.FG
     FGON      = %00000100  ; display foreground objects (64-127)
     FGOFF     = %00000000  ; no foreground objects
     ATBON     = %00001000  ; reference to ATB (from Enri, MAME ignores)

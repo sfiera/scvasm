@@ -115,7 +115,7 @@ main:
     jr .flip
 
 vinit:
-    db DISP.GFXON | DISP.LORES | DISP.OBJOFF | DISP.OBJSM | DISP.TXTRG_DR
+    db DISP.BMPON | DISP.LORES | DISP.OBJOFF | DISP.OBJSM | DISP.TXTRG_DR
     db $03
     db $40
     db $B1
